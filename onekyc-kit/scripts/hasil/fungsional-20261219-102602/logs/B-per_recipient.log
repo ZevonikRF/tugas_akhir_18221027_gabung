@@ -1,0 +1,39 @@
+
+===== 2026-12-19 10:26:24.894 start Bank B KEY_MODE=per_recipient =====
+[ONEKYC-TOBE] KEY_MODE = per_recipient
+[ETH Setup BANK B] Connected to contract 0x5FbDB2315678afecb367f032d93F642f64180aa3 with signer 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+🚀 BANK B backend running on http://localhost:5000
+✅ Connected to MySQL bankb_portal
+[PAY on BANK_B] Request for endpoint /kyc-requests/126124/pay
+[PAY on BANK_B] Parsed Request ID: 126124 (Type: number)
+[PAY on BANK_B] Received req.body: {}
+[PAY on BANK_B] Initial paymentAmountInWei from req.body.amount: undefined
+[PAY on BANK_B] Executing SQL: SELECT request_id, client_id, status_request, home_bank_code FROM user_kyc_request WHERE request_id = ? with parameter: [126124] (Type: number)
+[PAY on BANK_B] SQL Query successful for request_id 126124. Row found: RowDataPacket {
+  request_id: 126124,
+  client_id: 1024,
+  status_request: 'reuse_kyc',
+  home_bank_code: 'BANK_A'
+}
+[PAY on BANK_B] Request found for ID: 126124. Client ID: 1024, Status Request: reuse_kyc, Home Bank Code (from DB): BANK_A
+[PAY on BANK_B] Handling 'reuse_kyc' for client 1024, request 126124. Home bank (on-chain target) for this KYC data is: BANK_A.
+[PAY on BANK_B] Client 1024 - On-chain totalBill: 1000000000000000000, k_existing participants: 0
+[PAY on BANK_B] Calculated payment for 'reuse_kyc' (client 1024, request 126124): 1000000000000000000 wei. (totalBill: 1000000000000000000, k_existing: 0, newTotalParticipants: 1)
+[PAY on BANK_B] Proceeding with on-chain payment for request 126124, client 1024. Amount: 1000000000000000000 wei. Using signer: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[PAY on BANK_B] Payment transaction sent for request 126124. Tx hash: 0x617b5137e763f71015226413a1b6c76f8805b3d4683178c45bba0e20ff7aaa4e. Waiting for receipt...
+[PAY on BANK_B] Payment transaction MINED for request 126124. Execution Time: 4.184 seconds.
+[PAY on BANK_B] Payment transaction mined for request 126124. Block: 52, Status: Success
+[DB Logger] Attempting to log tx 0x617b5137e763f71015226413a1b6c76f8805b3d4683178c45bba0e20ff7aaa4e for request 126124.
+[DB Logger] Successfully logged tx 0x617b5137e763f71015226413a1b6c76f8805b3d4683178c45bba0e20ff7aaa4e. DB write took: 2ms.
+[PAY on BANK_B] DB status updated to 'paid' for request 126124. Affected rows: 1
+[PAY on BANK_B] Payment process completed successfully for request 126124.
+[FETCH-REUSE DEBUG] Request ID: 126125 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1024, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 126125.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xcc4a2bbbbdcb0f82b13ba7f0cf4f80fdc558762392aad956c25efe3f5631ff4d, KYC=0xba9fe7e245ac43428fdb3fe1e0e40fccc50b98734f19b3f2902201f061736425
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xcc4a2bbbbdcb0f82b13ba7f0cf4f80fdc558762392aad956c25efe3f5631ff4d, KYC=0xba9fe7e245ac43428fdb3fe1e0e40fccc50b98734f19b3f2902201f061736425
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 126125.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 126125 set to verified.
+[PERF] /fetch-and-verify-reuse for request 126125 took 228.95 ms. Match: true

@@ -1,0 +1,193 @@
+diff -ruN '--exclude=node_modules' '--exclude=uploads' '--exclude=.env' work/orig/TA-Customer-Portal-BE-main/authRoutes.js onekyc-kit/tests/.work/repos/TA-Customer-Portal-BE-main/authRoutes.js
+--- TA-Customer-Portal-BE-main/authRoutes.js	2025-06-08 03:29:20.000000000 +0700
++++ TA-Customer-Portal-BE-main/authRoutes.js	2026-12-03 19:04:44.787729383 +0700
+@@ -1,6 +1,7 @@
+ //path file: customer-portal/backend/authRoutes.js
+ const express = require("express");
+ const router = express.Router();
++const { isPerRecipient } = require("./utils/keyMode"); // [ONEKYC-TOBE]
+ const crypto = require("crypto");
+ const nodemailer = require("nodemailer");
+ const bcrypt = require("bcrypt");
+@@ -148,10 +149,9 @@
+           const fetchUserIdAndInitializeProfile = (userIdToInit) => {
+             // 3) Create a basic entry in user_profiles if it doesn't exist
+             // This ensures /account/profile doesn't 404 for new users.
+-            const initUserProfileSql = `
+-              INSERT IGNORE INTO user_profiles (user_id, first_bank_code, encrypted_bundle, decrypt_key) 
+-              VALUES (?, NULL, NULL, NULL)
+-            `;
++            const initUserProfileSql = isPerRecipient() // [ONEKYC-TOBE]
++              ? `INSERT IGNORE INTO user_profiles (user_id, first_bank_code) VALUES (?, NULL)`
++              : `INSERT IGNORE INTO user_profiles (user_id, first_bank_code, encrypted_bundle, decrypt_key) VALUES (?, NULL, NULL, NULL)`;
+             connection.query(
+               initUserProfileSql,
+               [userIdToInit],
+diff -ruN '--exclude=node_modules' '--exclude=uploads' '--exclude=.env' work/orig/TA-Customer-Portal-BE-main/routes/accountRoutes.js onekyc-kit/tests/.work/repos/TA-Customer-Portal-BE-main/routes/accountRoutes.js
+--- TA-Customer-Portal-BE-main/routes/accountRoutes.js	2025-06-08 03:29:20.000000000 +0700
++++ TA-Customer-Portal-BE-main/routes/accountRoutes.js	2026-12-03 19:04:44.787424310 +0700
+@@ -4,6 +4,7 @@
+ const fetch = require("node-fetch");
+ const crypto = require("crypto");
+ const { getBankApiBaseUrl } = require("../utils/bankHelper");
++const { isPerRecipient, getGatewayBaseUrl } = require("../utils/keyMode"); // [ONEKYC-TOBE]
+ const util = require("util");
+ const QRCode = require("qrcode");
+ const {
+@@ -53,6 +54,26 @@
+   delete req.session.isPinVerified; // Invalidate PIN after use
+   delete req.session.pinVerifiedAt;
+   try {
++    // [ONEKYC-TOBE] to-be: data tidak disimpan di Customer Portal, ambil dari Gateway Home Bank
++    if (isPerRecipient()) {
++      const [p] = await queryAsync(
++        `SELECT first_bank_code FROM user_profiles WHERE user_id = ?`,
++        [uid]
++      );
++      const gw = p && p.first_bank_code ? getGatewayBaseUrl(p.first_bank_code) : null;
++      if (!gw) {
++        return res.status(404).json({ error: "No decryptable documents found for this user." });
++      }
++      const gwRes = await fetch(`${gw}/customer-preview/${uid}`, {
++        headers: { "X-API-Key": process.env.CP_PREVIEW_API_KEY || "" },
++      });
++      if (!gwRes.ok) {
++        return res.status(gwRes.status === 404 ? 404 : 502).json({ error: "Failed to fetch documents from Home Bank." });
++      }
++      const preview = await gwRes.json();
++      res.setHeader("Cache-Control", "no-store");
++      return res.json({ ktpData: preview.ktpData, kycData: preview.kycData });
++    }
+     const [userProfile] = await queryAsync(
+       `SELECT encrypted_bundle, decrypt_key FROM user_profiles WHERE user_id = ?`,
+       [uid]
+@@ -225,7 +246,9 @@
+ 
+   try {
+     const [userProfile] = await queryAsync(
+-      `SELECT user_id, first_bank_code, encrypted_bundle, decrypt_key FROM user_profiles WHERE user_id = ?`,
++      isPerRecipient() // [ONEKYC-TOBE]
++        ? `SELECT user_id, first_bank_code, kyc_status FROM user_profiles WHERE user_id = ?`
++        : `SELECT user_id, first_bank_code, encrypted_bundle, decrypt_key FROM user_profiles WHERE user_id = ?`,
+       [uid]
+     );
+ 
+@@ -234,7 +257,7 @@
+     }
+ 
+     // --- Self-Healing Logic ---
+-    if (userProfile.encrypted_bundle && !userProfile.decrypt_key) {
++    if (!isPerRecipient() && userProfile.encrypted_bundle && !userProfile.decrypt_key) { // [ONEKYC-TOBE]
+       console.log(
+         `[GET /profile] Key is NULL for user ${uid} but bundle exists. Attempting regeneration from Home Bank: ${userProfile.first_bank_code}`
+       );
+@@ -286,7 +309,9 @@
+     res.json({
+       profileId: userProfile.user_id,
+       firstBankCode: userProfile.first_bank_code,
+-      hasEncryptedBundle: !!userProfile.encrypted_bundle,
++      hasEncryptedBundle: isPerRecipient() // [ONEKYC-TOBE]
++        ? userProfile.kyc_status === "success"
++        : !!userProfile.encrypted_bundle,
+       hasPin: !!(pinRecord && pinRecord.pin_code),
+     });
+   } catch (err) {
+diff -ruN '--exclude=node_modules' '--exclude=uploads' '--exclude=.env' work/orig/TA-Customer-Portal-BE-main/routes/internalRoutes.js onekyc-kit/tests/.work/repos/TA-Customer-Portal-BE-main/routes/internalRoutes.js
+--- TA-Customer-Portal-BE-main/routes/internalRoutes.js	2025-06-08 03:29:20.000000000 +0700
++++ TA-Customer-Portal-BE-main/routes/internalRoutes.js	2026-12-03 19:04:44.787116619 +0700
+@@ -8,6 +8,7 @@
+ const queryAsync = util.promisify(connection.query).bind(connection);
+ const { aesEncrypt } = require("../utils/cryptoUtils"); // Use the existing util
+ const crypto = require("crypto");
++const { isPerRecipient } = require("../utils/keyMode"); // [ONEKYC-TOBE]
+ 
+ // --- Bank Authentication Middleware (Simplified API Key Check) ---
+ // In production, use a more robust method like OAuth 2.0 client credentials or mTLS.
+@@ -80,6 +81,9 @@
+   "/request-decryption-key",
+   authenticateBankRequest,
+   async (req, res) => {
++    if (isPerRecipient()) { // [ONEKYC-TOBE]
++      return res.status(410).json({ error: "Gone: KEY_MODE=per_recipient. Customer Portal tidak lagi menyimpan atau melepas kunci/data KYC." });
++    }
+     const { userId } = req.body; // This is the client_id/user_id from customer's perspective
+     const requestingBankId = req.requestingBankId; // e.g., "BANK_A"
+     const requestingBankAddress = req.requestingBankAddress; // On-chain address of the bank making the request
+@@ -173,6 +177,9 @@
+  * one-time decryption key, and stores them in the customer_portal.user_profiles table.
+  */
+ router.post("/sync-kyc-bundle", authenticateBankRequest, async (req, res) => {
++  if (isPerRecipient()) { // [ONEKYC-TOBE]
++      return res.status(410).json({ error: "Gone: KEY_MODE=per_recipient. Customer Portal tidak lagi menyimpan atau melepas kunci/data KYC." });
++    }
+   const { userId, ktpData, kycData } = req.body;
+   const callingBankId = req.requestingBankId; // from authenticateBankRequest middleware
+ 
+@@ -259,4 +266,37 @@
+   }
+ });
+ 
++
++/**
++ * [ONEKYC-TOBE] POST /internal/sync-kyc-status
++ * Pengganti /sync-kyc-bundle pada KEY_MODE=per_recipient.
++ * Home Bank hanya mengirim status dan versi KYC, TANPA data mentah dan TANPA kunci.
++ */
++router.post("/sync-kyc-status", authenticateBankRequest, async (req, res) => {
++  const { userId, kycStatus, kycVersion } = req.body;
++  if (!userId || !kycStatus) {
++    return res.status(400).json({ error: "Missing userId or kycStatus" });
++  }
++  try {
++    const [profile] = await queryAsync(
++      `SELECT first_bank_code FROM user_profiles WHERE user_id = ?`,
++      [userId]
++    );
++    if (!profile) {
++      return res.status(404).json({ error: "User profile does not exist in Customer Portal." });
++    }
++    await queryAsync(
++      `UPDATE user_profiles
++          SET first_bank_code = COALESCE(first_bank_code, ?),
++              kyc_status = ?, kyc_version = ?, updated_at = NOW()
++        WHERE user_id = ?`,
++      [req.requestingBankId, kycStatus, kycVersion ?? null, userId]
++    );
++    return res.json({ success: true });
++  } catch (err) {
++    console.error(`[CP - /internal/sync-kyc-status] Error for user ${userId}:`, err);
++    return res.status(500).json({ error: "Failed to sync KYC status.", detail: err.message });
++  }
++});
++
+ module.exports = router;
+diff -ruN '--exclude=node_modules' '--exclude=uploads' '--exclude=.env' work/orig/TA-Customer-Portal-BE-main/utils/keyMode.js onekyc-kit/tests/.work/repos/TA-Customer-Portal-BE-main/utils/keyMode.js
+--- TA-Customer-Portal-BE-main/utils/keyMode.js	1970-01-01 07:00:00.000000000 +0700
++++ TA-Customer-Portal-BE-main/utils/keyMode.js	2026-12-03 18:54:06.745279993 +0700
+@@ -0,0 +1,26 @@
++// utils/keyMode.js
++// -----------------------------------------------------------------------------
++// [ONEKYC-TOBE] Saklar arsitektur di Customer Portal.
++//   central       : as-is (Customer Portal menyimpan bundle + decrypt_key)
++//   per_recipient : to-be (Customer Portal hanya menyimpan status KYC)
++// -----------------------------------------------------------------------------
++function KEY_MODE() {
++  const m = (process.env.KEY_MODE || "central").trim().toLowerCase();
++  if (!["central", "per_recipient"].includes(m)) {
++    throw new Error(`KEY_MODE tidak dikenal: "${m}". Gunakan central | per_recipient.`);
++  }
++  return m;
++}
++
++const isPerRecipient = () => KEY_MODE() === "per_recipient";
++
++// Gateway Home Bank untuk pratinjau data nasabah (revisi KF-CP-09)
++const GATEWAY_PORTS = { BANK_A: 4100, BANK_B: 5100 };
++function getGatewayBaseUrl(bankCode) {
++  const envUrl = process.env[`GATEWAY_URL_${bankCode}`];
++  if (envUrl) return envUrl;
++  const port = GATEWAY_PORTS[bankCode];
++  return port ? `http://localhost:${port}` : null;
++}
++
++module.exports = { KEY_MODE, isPerRecipient, getGatewayBaseUrl };

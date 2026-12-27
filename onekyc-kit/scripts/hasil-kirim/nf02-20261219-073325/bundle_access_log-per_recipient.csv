@@ -1,0 +1,8 @@
+id,user_id,key_mode,requester_address,purpose,result,reason,duration_ms,ts_ms
+54457,1017,per_recipient,0x251ae9000e8b8e70e0e62965e552e5d7519ea378,reuse,granted,,48.743,1797640443901
+54460,1017,per_recipient,0x251ae9000e8b8e70e0e62965e552e5d7519ea378,reuse,granted,,31.932,1797640444203
+54461,1017,per_recipient,0xad2fbcacc8a15af99d2a226624ff38f1dc525bcb,reuse,denied,Access Denied: requesting bank is not a paying participant for this client (on-chain).,15.105,1797640444261
+54462,1017,per_recipient,0x251ae9000e8b8e70e0e62965e552e5d7519ea378,reuse,granted,,33.176,1797640444465
+54463,1017,per_recipient,0x251ae9000e8b8e70e0e62965e552e5d7519ea378,reuse,granted,,33.202,1797640444559
+54458,1018,per_recipient,0x251ae9000e8b8e70e0e62965e552e5d7519ea378,reuse,denied,Access Denied: requesting bank is not a paying participant for this client (on-chain).,15.278,1797640444062
+54459,1018,per_recipient,0x251ae9000e8b8e70e0e62965e552e5d7519ea378,reuse,denied,Access Denied: requesting bank is not a paying participant for this client (on-chain).,14.978,1797640444124

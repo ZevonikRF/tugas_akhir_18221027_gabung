@@ -1,0 +1,67 @@
+
+===== 2026-12-19 07:34:51.418 start Bank A KEY_MODE=central =====
+[ONEKYC-TOBE] KEY_MODE = central
+[ETH Setup BANK A] Connected to contract 0x5FbDB2315678afecb367f032d93F642f64180aa3 with signer 0x3c25db928B913d8d32569a76dc3A980E8C4b8670
+🚀 BANK A backend running on http://localhost:4000
+✅ Connected to MySQL banka_portal
+[Bank A - sendToChain] Processing request_id: 22, client_id: 1019, status_request: 'new'
+[Bank A - sendToChain] Data for Hashing/Bundling - ClientID 1019:
+  finalCustomerKtp (len 51222, prefix 70): data:image/png;base64,5rNsunmPBNxxGUnS9LtWM/ry5gVC7nzTIhPC0GWuMQSruNs+...
+  finalCustomerKyc (len 102428, prefix 70): data:application/pdf;base64,xD+Et1ZsaS34NiowdLzKzVl3n29PUK2NmlnDR9W0PN...
+[Bank A - sendToChain] For client 1019: HashKTP to be sent: 0xd5cd99f62edbd880162e84d87ec303c78953a83a8ac6ad841e08655e83668826, HashKYC to be sent: 0x3510e1014fe578956bdc7ce25a2e06de1ab335c17877df90c19e350c777fe9d5
+[Bank A - sendToChain] Client 1019: DB status_request 'new', On-chain version count: 0.
+[Bank A - sendToChain] Determined ETH amount for request 22: 1.0 ETH.
+[Bank A - toChain - callAddKycVersion] For clientId 1019: ETH: 1.0, On-chain status: 'verified', HashKTP: 0xd5cd99f62edbd880162e84d87ec303c78953a83a8ac6ad841e08655e83668826, HashKYC: 0x3510e1014fe578956bdc7ce25a2e06de1ab335c17877df90c19e350c777fe9d5
+[Bank A - toChain - callAddKycVersion] Tx sent for clientId 1019, hash: 0xfb9007e5cde06231751a459255c95d40e48f481f9ae3aca186ee356ccd19791f. Waiting for mining...
+[Bank A - toChain - callAddKycVersion] Tx MINED for clientId 1019. Execution Time: 4.183 seconds.
+[GAS] Could not calculate gas fee from receipt.
+[Bank A - toChain - callAddKycVersion] Tx mined receipt status: Success
+[Bank A - sendToChain] On-chain call for request 22 completed in 4.183 seconds.
+[DB Logger] Attempting to log tx 0xfb9007e5cde06231751a459255c95d40e48f481f9ae3aca186ee356ccd19791f for request 22.
+[DB Logger] Successfully logged tx 0xfb9007e5cde06231751a459255c95d40e48f481f9ae3aca186ee356ccd19791f. DB write took: 2ms.
+[BANK A - toChain - syncBundleWithCP] Calling CP (http://localhost:3002/internal/sync-kyc-bundle) for user 1019.
+[BANK A - toChain - syncBundleWithCP] Received new bundle from CP for user 1019.
+[BANK A - toChain - syncBundleWithCP] Successfully updated bankb_portal.user_profiles for user_id 1019.
+[Bank A - sendToChain] Successfully executed CP bundle sync for client 1019 after on-chain update.
+[Bank A - toChain - updateRequestStatus] Request 22 status updated to success
+[Bank A - sendToChain] Successfully processed KYC for request 22 (client 1019) on-chain and synced with CP. Tx: 0xfb9007e5cde06231751a459255c95d40e48f481f9ae3aca186ee356ccd19791f, Version: 1
+[Bank A - sendToChain] Processing request_id: 23, client_id: 1020, status_request: 'new'
+[Bank A - sendToChain] Data for Hashing/Bundling - ClientID 1020:
+  finalCustomerKtp (len 51222, prefix 70): data:image/png;base64,onWm0U7eUf0WWR7pZtgkATAyPLNYeeZkdW6lJzok0+6anOvn...
+  finalCustomerKyc (len 102428, prefix 70): data:application/pdf;base64,e17gvUXbNyaEoUMhuDOHxP+iMEfmTl1lefXIi15YfC...
+[Bank A - sendToChain] For client 1020: HashKTP to be sent: 0x046fa0aad1110858a0f424a803d93634e0b45a61232ec039bcd609f709435e40, HashKYC to be sent: 0xf749a3b6eed0695e260bfb00f6cd04918cab18e82af90390e514aa4110a53143
+[Bank A - sendToChain] Client 1020: DB status_request 'new', On-chain version count: 0.
+[Bank A - sendToChain] Determined ETH amount for request 23: 1.0 ETH.
+[Bank A - toChain - callAddKycVersion] For clientId 1020: ETH: 1.0, On-chain status: 'verified', HashKTP: 0x046fa0aad1110858a0f424a803d93634e0b45a61232ec039bcd609f709435e40, HashKYC: 0xf749a3b6eed0695e260bfb00f6cd04918cab18e82af90390e514aa4110a53143
+[Bank A - toChain - callAddKycVersion] Tx sent for clientId 1020, hash: 0x0994688053a4bf7fa353cc59a68d4726ffc1712278368d2ff892c120ad6a2d91. Waiting for mining...
+[Bank A - toChain - callAddKycVersion] Tx MINED for clientId 1020. Execution Time: 4.164 seconds.
+[GAS] Could not calculate gas fee from receipt.
+[Bank A - toChain - callAddKycVersion] Tx mined receipt status: Success
+[Bank A - sendToChain] On-chain call for request 23 completed in 4.164 seconds.
+[DB Logger] Attempting to log tx 0x0994688053a4bf7fa353cc59a68d4726ffc1712278368d2ff892c120ad6a2d91 for request 23.
+[DB Logger] Successfully logged tx 0x0994688053a4bf7fa353cc59a68d4726ffc1712278368d2ff892c120ad6a2d91. DB write took: 2ms.
+[BANK A - toChain - syncBundleWithCP] Calling CP (http://localhost:3002/internal/sync-kyc-bundle) for user 1020.
+[BANK A - toChain - syncBundleWithCP] Error during sync for user 1020: FetchError: request to http://localhost:3002/internal/sync-kyc-bundle failed, reason: 
+    at ClientRequest.<anonymous> (E:\Stuff\Tugas\Tugas Akhir\onekyc-kit-asis-tobe-rev\TA-Bank-A-Portal-BE-main\node_modules\node-fetch\lib\index.js:1501:11)
+    at ClientRequest.emit (node:events:519:28)
+    at emitErrorEvent (node:_http_client:105:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:519:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  type: 'system',
+  errno: 'ECONNREFUSED',
+  code: 'ECONNREFUSED'
+}
+[Bank A - sendToChain] Error processing request 23 (client 1020): request to http://localhost:3002/internal/sync-kyc-bundle failed, reason:  FetchError: request to http://localhost:3002/internal/sync-kyc-bundle failed, reason: 
+    at ClientRequest.<anonymous> (E:\Stuff\Tugas\Tugas Akhir\onekyc-kit-asis-tobe-rev\TA-Bank-A-Portal-BE-main\node_modules\node-fetch\lib\index.js:1501:11)
+    at ClientRequest.emit (node:events:519:28)
+    at emitErrorEvent (node:_http_client:105:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:519:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[Bank A - sendToChain] CRITICAL: On-chain TX for request 23 (client 1020) SUCCEEDED (Tx: 0x0994688053a4bf7fa353cc59a68d4726ffc1712278368d2ff892c120ad6a2d91), but bundle sync FAILED: request to http://localhost:3002/internal/sync-kyc-bundle failed, reason: .
+[Bank A - toChain - updateRequestStatus] Request 23 status updated to success with note: "On-chain OK. CP Bundle Sync Failed: request to http://localhost:3002/internal/sync-kyc-bundle failed, reason: "

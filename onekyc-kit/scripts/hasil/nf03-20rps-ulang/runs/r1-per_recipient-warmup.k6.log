@@ -1,0 +1,8 @@
+
+[per_recipient] rate=20/s durasi=60s
+  berhasil=1200 gagal=0 dropped=0 success_rate=100.00%
+  client_e2e_ms: med=460.5 p95=673.0 p99=765.0 max=937.0
+  stage_fetch_ms: med=129.7 p95=227.5
+  stage_unwrap_ms: med=1.5 p95=2.1
+  stage_decrypt_ms: med=0.5 p95=0.7
+  stage_hash_ms: med=42.8 p95=127.5

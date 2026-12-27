@@ -1,0 +1,8 @@
+
+[central] rate=5/s durasi=60s
+  berhasil=301 gagal=0 dropped=0 success_rate=100.00%
+  client_e2e_ms: med=118.0 p95=133.0 p99=199.0 max=245.0
+  stage_key_ms: med=21.8 p95=28.8
+  stage_fetch_ms: med=32.5 p95=35.5
+  stage_decrypt_ms: med=0.6 p95=0.8
+  stage_hash_ms: med=25.9 p95=30.8

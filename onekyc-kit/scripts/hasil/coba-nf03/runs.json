@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "started_at": "2026-12-19 01:44:06.676",
+    "node": "v22.20.0",
+    "platform": "win32 x64",
+    "argv": "--rounds 1 --rates 5 --duration 20s --warmup 5s --out hasil\\coba-nf03",
+    "kind": "NF03",
+    "k6": "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+    "rpc": "http://127.0.0.1:8546",
+    "root": "E:\\Stuff\\Tugas\\Tugas Akhir\\onekyc-kit-asis-tobe-rev",
+    "modes": [
+      "central",
+      "per_recipient"
+    ],
+    "rates": [
+      5
+    ],
+    "duration_s": 20,
+    "rounds": 1,
+    "warmup_s": 5,
+    "access_log": "ON",
+    "capacity": false,
+    "cap_rates": [
+      5,
+      10,
+      20,
+      30,
+      40,
+      60,
+      80,
+      100
+    ],
+    "cap_duration_s": 60,
+    "cap_rules": {
+      "min_success": 0.99,
+      "min_achieved_ratio": 0.95,
+      "max_dropped": 0.05
+    },
+    "finished_at": "2026-12-18T18:46:12.805Z"
+  },
+  "runs": [
+    {
+      "round": 1,
+      "warmup": true,
+      "mode": "central",
+      "client": 1001,
+      "rate": 5,
+      "duration_s": 5,
+      "name": "r1-central-warmup",
+      "t0": 1797619460576,
+      "t1": 1797619466201,
+      "summary": {
+        "offered_rps": 5,
+        "duration_s": 5,
+        "iterations": 26,
+        "dropped": 0,
+        "passes": 26,
+        "fails": 0,
+        "success_rate": 1,
+        "achieved_rps": 5.2,
+        "completed_rps": 5.2,
+        "dropped_ratio": 0,
+        "k6_p95_ms": 153.5,
+        "k6_p99_ms": 215.5,
+        "k6_med_ms": 122,
+        "max_vus": 20,
+        "test_run_ms": 5141.4329
+      },
+      "server_rows": 26,
+      "files": {
+        "ids": "r1-central-warmup.ids.csv",
+        "summary": "r1-central-warmup.summary.json",
+        "k6_csv": null,
+        "server": "r1-central-warmup.server.csv"
+      }
+    },
+    {
+      "round": 1,
+      "warmup": false,
+      "mode": "central",
+      "client": 1001,
+      "rate": 5,
+      "duration_s": 20,
+      "name": "r1-central-5rps",
+      "t0": 1797619477744,
+      "t1": 1797619498282,
+      "summary": {
+        "offered_rps": 5,
+        "duration_s": 20,
+        "iterations": 101,
+        "dropped": 0,
+        "passes": 101,
+        "fails": 0,
+        "success_rate": 1,
+        "achieved_rps": 5.05,
+        "completed_rps": 5.05,
+        "dropped_ratio": 0,
+        "k6_p95_ms": 196,
+        "k6_p99_ms": 294,
+        "k6_med_ms": 132,
+        "max_vus": 20,
+        "test_run_ms": 20111.9276
+      },
+      "server_rows": 101,
+      "files": {
+        "ids": "r1-central-5rps.ids.csv",
+        "summary": "r1-central-5rps.summary.json",
+        "k6_csv": "r1-central-5rps.k6.csv",
+        "server": "r1-central-5rps.server.csv"
+      }
+    },
+    {
+      "round": 1,
+      "warmup": true,
+      "mode": "per_recipient",
+      "client": 1002,
+      "rate": 5,
+      "duration_s": 5,
+      "name": "r1-per_recipient-warmup",
+      "t0": 1797619523581,
+      "t1": 1797619529136,
+      "summary": {
+        "offered_rps": 5,
+        "duration_s": 5,
+        "iterations": 26,
+        "dropped": 0,
+        "passes": 26,
+        "fails": 0,
+        "success_rate": 1,
+        "achieved_rps": 5.2,
+        "completed_rps": 5.2,
+        "dropped_ratio": 0,
+        "k6_p95_ms": 156,
+        "k6_p99_ms": 195.25,
+        "k6_med_ms": 137.5,
+        "max_vus": 20,
+        "test_run_ms": 5139.3874
+      },
+      "server_rows": 26,
+      "files": {
+        "ids": "r1-per_recipient-warmup.ids.csv",
+        "summary": "r1-per_recipient-warmup.summary.json",
+        "k6_csv": null,
+        "server": "r1-per_recipient-warmup.server.csv"
+      }
+    },
+    {
+      "round": 1,
+      "warmup": false,
+      "mode": "per_recipient",
+      "client": 1002,
+      "rate": 5,
+      "duration_s": 20,
+      "name": "r1-per_recipient-5rps",
+      "t0": 1797619540677,
+      "t1": 1797619561245,
+      "summary": {
+        "offered_rps": 5,
+        "duration_s": 20,
+        "iterations": 101,
+        "dropped": 0,
+        "passes": 101,
+        "fails": 0,
+        "success_rate": 1,
+        "achieved_rps": 5.05,
+        "completed_rps": 5.05,
+        "dropped_ratio": 0,
+        "k6_p95_ms": 175,
+        "k6_p99_ms": 202,
+        "k6_med_ms": 140,
+        "max_vus": 20,
+        "test_run_ms": 20141.9115
+      },
+      "server_rows": 101,
+      "files": {
+        "ids": "r1-per_recipient-5rps.ids.csv",
+        "summary": "r1-per_recipient-5rps.summary.json",
+        "k6_csv": "r1-per_recipient-5rps.k6.csv",
+        "server": "r1-per_recipient-5rps.server.csv"
+      }
+    }
+  ],
+  "capacity": []
+}

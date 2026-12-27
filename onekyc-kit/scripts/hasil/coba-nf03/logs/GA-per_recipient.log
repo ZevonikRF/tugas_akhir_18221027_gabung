@@ -1,0 +1,1532 @@
+
+===== 2026-12-19 01:45:10.462 start Gateway Bank A KEY_MODE=per_recipient =====
+[BANK A Gateway Config] Loading .env from: E:\Stuff\Tugas\Tugas Akhir\onekyc-kit-asis-tobe-rev\TA-Bank-A-Portal-BE-main\.env
+[BANK A Gateway Config] MY_BANK_ETHEREUM_ADDRESS from env: 0x3c25db928B913d8d32569a76dc3A980E8C4b8670
+[ONEKYC-TOBE] Gateway KEY_MODE = per_recipient
+Bank A Gateway listening on http://localhost:4100
+✅ Connected to MySQL banka_portal
+✅ [Bank A - Gateway] Successfully connected to MySQL database pool.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTIzLCJleHAiOjE3OTc2MTk4MjN9.0ww2oz4ROQ-vOmiOdBtBmYKPVmX4LoPw0IUt_CAh8u0
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTIzLCJleHAiOjE3OTc2MTk4MjN9.0ww2oz4ROQ-vOmiOdBtBmYKPVmX4LoPw0IUt_CAh8u0
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619523,
+  exp: 1797619823
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTIzLCJleHAiOjE3OTc2MTk4MjN9.0ww2oz4ROQ-vOmiOdBtBmYKPVmX4LoPw0IUt_CAh8u0
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTIzLCJleHAiOjE3OTc2MTk4MjN9.0ww2oz4ROQ-vOmiOdBtBmYKPVmX4LoPw0IUt_CAh8u0
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619523,
+  exp: 1797619823
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI0LCJleHAiOjE3OTc2MTk4MjR9.7NArB75P-d1q131tRpNsoiq4qBjrYccn4aIQBc3JoQE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI0LCJleHAiOjE3OTc2MTk4MjR9.7NArB75P-d1q131tRpNsoiq4qBjrYccn4aIQBc3JoQE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619524,
+  exp: 1797619824
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI0LCJleHAiOjE3OTc2MTk4MjR9.7NArB75P-d1q131tRpNsoiq4qBjrYccn4aIQBc3JoQE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI0LCJleHAiOjE3OTc2MTk4MjR9.7NArB75P-d1q131tRpNsoiq4qBjrYccn4aIQBc3JoQE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619524,
+  exp: 1797619824
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI0LCJleHAiOjE3OTc2MTk4MjR9.7NArB75P-d1q131tRpNsoiq4qBjrYccn4aIQBc3JoQE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI0LCJleHAiOjE3OTc2MTk4MjR9.7NArB75P-d1q131tRpNsoiq4qBjrYccn4aIQBc3JoQE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619524,
+  exp: 1797619824
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI0LCJleHAiOjE3OTc2MTk4MjR9.7NArB75P-d1q131tRpNsoiq4qBjrYccn4aIQBc3JoQE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI0LCJleHAiOjE3OTc2MTk4MjR9.7NArB75P-d1q131tRpNsoiq4qBjrYccn4aIQBc3JoQE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619524,
+  exp: 1797619824
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI0LCJleHAiOjE3OTc2MTk4MjR9.7NArB75P-d1q131tRpNsoiq4qBjrYccn4aIQBc3JoQE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI0LCJleHAiOjE3OTc2MTk4MjR9.7NArB75P-d1q131tRpNsoiq4qBjrYccn4aIQBc3JoQE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619524,
+  exp: 1797619824
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI1LCJleHAiOjE3OTc2MTk4MjV9.WVrm2M2aAaRKmT_raaBqil5IdjUtuRRbNI6SHzoY7Fg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI1LCJleHAiOjE3OTc2MTk4MjV9.WVrm2M2aAaRKmT_raaBqil5IdjUtuRRbNI6SHzoY7Fg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619525,
+  exp: 1797619825
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI1LCJleHAiOjE3OTc2MTk4MjV9.WVrm2M2aAaRKmT_raaBqil5IdjUtuRRbNI6SHzoY7Fg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI1LCJleHAiOjE3OTc2MTk4MjV9.WVrm2M2aAaRKmT_raaBqil5IdjUtuRRbNI6SHzoY7Fg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619525,
+  exp: 1797619825
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI1LCJleHAiOjE3OTc2MTk4MjV9.WVrm2M2aAaRKmT_raaBqil5IdjUtuRRbNI6SHzoY7Fg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI1LCJleHAiOjE3OTc2MTk4MjV9.WVrm2M2aAaRKmT_raaBqil5IdjUtuRRbNI6SHzoY7Fg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619525,
+  exp: 1797619825
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI1LCJleHAiOjE3OTc2MTk4MjV9.WVrm2M2aAaRKmT_raaBqil5IdjUtuRRbNI6SHzoY7Fg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI1LCJleHAiOjE3OTc2MTk4MjV9.WVrm2M2aAaRKmT_raaBqil5IdjUtuRRbNI6SHzoY7Fg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619525,
+  exp: 1797619825
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI1LCJleHAiOjE3OTc2MTk4MjV9.WVrm2M2aAaRKmT_raaBqil5IdjUtuRRbNI6SHzoY7Fg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI1LCJleHAiOjE3OTc2MTk4MjV9.WVrm2M2aAaRKmT_raaBqil5IdjUtuRRbNI6SHzoY7Fg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619525,
+  exp: 1797619825
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI2LCJleHAiOjE3OTc2MTk4MjZ9.SCTyEVinfOuhlBgZscmGev779UNPvKocA3Wvhm5UFkU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI2LCJleHAiOjE3OTc2MTk4MjZ9.SCTyEVinfOuhlBgZscmGev779UNPvKocA3Wvhm5UFkU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619526,
+  exp: 1797619826
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI2LCJleHAiOjE3OTc2MTk4MjZ9.SCTyEVinfOuhlBgZscmGev779UNPvKocA3Wvhm5UFkU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI2LCJleHAiOjE3OTc2MTk4MjZ9.SCTyEVinfOuhlBgZscmGev779UNPvKocA3Wvhm5UFkU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619526,
+  exp: 1797619826
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI2LCJleHAiOjE3OTc2MTk4MjZ9.SCTyEVinfOuhlBgZscmGev779UNPvKocA3Wvhm5UFkU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI2LCJleHAiOjE3OTc2MTk4MjZ9.SCTyEVinfOuhlBgZscmGev779UNPvKocA3Wvhm5UFkU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619526,
+  exp: 1797619826
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI2LCJleHAiOjE3OTc2MTk4MjZ9.SCTyEVinfOuhlBgZscmGev779UNPvKocA3Wvhm5UFkU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI2LCJleHAiOjE3OTc2MTk4MjZ9.SCTyEVinfOuhlBgZscmGev779UNPvKocA3Wvhm5UFkU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619526,
+  exp: 1797619826
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI2LCJleHAiOjE3OTc2MTk4MjZ9.SCTyEVinfOuhlBgZscmGev779UNPvKocA3Wvhm5UFkU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI2LCJleHAiOjE3OTc2MTk4MjZ9.SCTyEVinfOuhlBgZscmGev779UNPvKocA3Wvhm5UFkU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619526,
+  exp: 1797619826
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI3LCJleHAiOjE3OTc2MTk4Mjd9.ni7b5dKY2UgQhfDMqCZgGm1bPNoHJrmRr1jD7rn9eEs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI3LCJleHAiOjE3OTc2MTk4Mjd9.ni7b5dKY2UgQhfDMqCZgGm1bPNoHJrmRr1jD7rn9eEs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619527,
+  exp: 1797619827
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI3LCJleHAiOjE3OTc2MTk4Mjd9.ni7b5dKY2UgQhfDMqCZgGm1bPNoHJrmRr1jD7rn9eEs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI3LCJleHAiOjE3OTc2MTk4Mjd9.ni7b5dKY2UgQhfDMqCZgGm1bPNoHJrmRr1jD7rn9eEs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619527,
+  exp: 1797619827
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI3LCJleHAiOjE3OTc2MTk4Mjd9.ni7b5dKY2UgQhfDMqCZgGm1bPNoHJrmRr1jD7rn9eEs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI3LCJleHAiOjE3OTc2MTk4Mjd9.ni7b5dKY2UgQhfDMqCZgGm1bPNoHJrmRr1jD7rn9eEs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619527,
+  exp: 1797619827
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI3LCJleHAiOjE3OTc2MTk4Mjd9.ni7b5dKY2UgQhfDMqCZgGm1bPNoHJrmRr1jD7rn9eEs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI3LCJleHAiOjE3OTc2MTk4Mjd9.ni7b5dKY2UgQhfDMqCZgGm1bPNoHJrmRr1jD7rn9eEs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619527,
+  exp: 1797619827
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI3LCJleHAiOjE3OTc2MTk4Mjd9.ni7b5dKY2UgQhfDMqCZgGm1bPNoHJrmRr1jD7rn9eEs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI3LCJleHAiOjE3OTc2MTk4Mjd9.ni7b5dKY2UgQhfDMqCZgGm1bPNoHJrmRr1jD7rn9eEs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619527,
+  exp: 1797619827
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI4LCJleHAiOjE3OTc2MTk4Mjh9.3aY1E7APfFyPdg7PSebBBePRJW_a9DDGPg8NETsuEFQ
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI4LCJleHAiOjE3OTc2MTk4Mjh9.3aY1E7APfFyPdg7PSebBBePRJW_a9DDGPg8NETsuEFQ
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619528,
+  exp: 1797619828
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI4LCJleHAiOjE3OTc2MTk4Mjh9.3aY1E7APfFyPdg7PSebBBePRJW_a9DDGPg8NETsuEFQ
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI4LCJleHAiOjE3OTc2MTk4Mjh9.3aY1E7APfFyPdg7PSebBBePRJW_a9DDGPg8NETsuEFQ
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619528,
+  exp: 1797619828
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI4LCJleHAiOjE3OTc2MTk4Mjh9.3aY1E7APfFyPdg7PSebBBePRJW_a9DDGPg8NETsuEFQ
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI4LCJleHAiOjE3OTc2MTk4Mjh9.3aY1E7APfFyPdg7PSebBBePRJW_a9DDGPg8NETsuEFQ
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619528,
+  exp: 1797619828
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI4LCJleHAiOjE3OTc2MTk4Mjh9.3aY1E7APfFyPdg7PSebBBePRJW_a9DDGPg8NETsuEFQ
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTI4LCJleHAiOjE3OTc2MTk4Mjh9.3aY1E7APfFyPdg7PSebBBePRJW_a9DDGPg8NETsuEFQ
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619528,
+  exp: 1797619828
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQwLCJleHAiOjE3OTc2MTk4NDB9.Ez8PGAGtEdgCmTxvs9mvSjC82eubUbXOdn9A9go_WQU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQwLCJleHAiOjE3OTc2MTk4NDB9.Ez8PGAGtEdgCmTxvs9mvSjC82eubUbXOdn9A9go_WQU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619540,
+  exp: 1797619840
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQwLCJleHAiOjE3OTc2MTk4NDB9.Ez8PGAGtEdgCmTxvs9mvSjC82eubUbXOdn9A9go_WQU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQwLCJleHAiOjE3OTc2MTk4NDB9.Ez8PGAGtEdgCmTxvs9mvSjC82eubUbXOdn9A9go_WQU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619540,
+  exp: 1797619840
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQxLCJleHAiOjE3OTc2MTk4NDF9.FUzLbQ5iNlfWs16orfFYviM0e3hsgMQai8EAYmLffHs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQxLCJleHAiOjE3OTc2MTk4NDF9.FUzLbQ5iNlfWs16orfFYviM0e3hsgMQai8EAYmLffHs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619541,
+  exp: 1797619841
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQxLCJleHAiOjE3OTc2MTk4NDF9.FUzLbQ5iNlfWs16orfFYviM0e3hsgMQai8EAYmLffHs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQxLCJleHAiOjE3OTc2MTk4NDF9.FUzLbQ5iNlfWs16orfFYviM0e3hsgMQai8EAYmLffHs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619541,
+  exp: 1797619841
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQxLCJleHAiOjE3OTc2MTk4NDF9.FUzLbQ5iNlfWs16orfFYviM0e3hsgMQai8EAYmLffHs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQxLCJleHAiOjE3OTc2MTk4NDF9.FUzLbQ5iNlfWs16orfFYviM0e3hsgMQai8EAYmLffHs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619541,
+  exp: 1797619841
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQxLCJleHAiOjE3OTc2MTk4NDF9.FUzLbQ5iNlfWs16orfFYviM0e3hsgMQai8EAYmLffHs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQxLCJleHAiOjE3OTc2MTk4NDF9.FUzLbQ5iNlfWs16orfFYviM0e3hsgMQai8EAYmLffHs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619541,
+  exp: 1797619841
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQxLCJleHAiOjE3OTc2MTk4NDF9.FUzLbQ5iNlfWs16orfFYviM0e3hsgMQai8EAYmLffHs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQxLCJleHAiOjE3OTc2MTk4NDF9.FUzLbQ5iNlfWs16orfFYviM0e3hsgMQai8EAYmLffHs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619541,
+  exp: 1797619841
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQyLCJleHAiOjE3OTc2MTk4NDJ9.sw_t2c08NKTvF18ZKWFGehEtJOHwkGP32X-w6dnTGNg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQyLCJleHAiOjE3OTc2MTk4NDJ9.sw_t2c08NKTvF18ZKWFGehEtJOHwkGP32X-w6dnTGNg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619542,
+  exp: 1797619842
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQyLCJleHAiOjE3OTc2MTk4NDJ9.sw_t2c08NKTvF18ZKWFGehEtJOHwkGP32X-w6dnTGNg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQyLCJleHAiOjE3OTc2MTk4NDJ9.sw_t2c08NKTvF18ZKWFGehEtJOHwkGP32X-w6dnTGNg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619542,
+  exp: 1797619842
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQyLCJleHAiOjE3OTc2MTk4NDJ9.sw_t2c08NKTvF18ZKWFGehEtJOHwkGP32X-w6dnTGNg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQyLCJleHAiOjE3OTc2MTk4NDJ9.sw_t2c08NKTvF18ZKWFGehEtJOHwkGP32X-w6dnTGNg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619542,
+  exp: 1797619842
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQyLCJleHAiOjE3OTc2MTk4NDJ9.sw_t2c08NKTvF18ZKWFGehEtJOHwkGP32X-w6dnTGNg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQyLCJleHAiOjE3OTc2MTk4NDJ9.sw_t2c08NKTvF18ZKWFGehEtJOHwkGP32X-w6dnTGNg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619542,
+  exp: 1797619842
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQyLCJleHAiOjE3OTc2MTk4NDJ9.sw_t2c08NKTvF18ZKWFGehEtJOHwkGP32X-w6dnTGNg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQyLCJleHAiOjE3OTc2MTk4NDJ9.sw_t2c08NKTvF18ZKWFGehEtJOHwkGP32X-w6dnTGNg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619542,
+  exp: 1797619842
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQzLCJleHAiOjE3OTc2MTk4NDN9.Hvcv-GdOoAyj6MtGKXKFr8Bz1sEozd2t-w0tR-UcU9M
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQzLCJleHAiOjE3OTc2MTk4NDN9.Hvcv-GdOoAyj6MtGKXKFr8Bz1sEozd2t-w0tR-UcU9M
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619543,
+  exp: 1797619843
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQzLCJleHAiOjE3OTc2MTk4NDN9.Hvcv-GdOoAyj6MtGKXKFr8Bz1sEozd2t-w0tR-UcU9M
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQzLCJleHAiOjE3OTc2MTk4NDN9.Hvcv-GdOoAyj6MtGKXKFr8Bz1sEozd2t-w0tR-UcU9M
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619543,
+  exp: 1797619843
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQzLCJleHAiOjE3OTc2MTk4NDN9.Hvcv-GdOoAyj6MtGKXKFr8Bz1sEozd2t-w0tR-UcU9M
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQzLCJleHAiOjE3OTc2MTk4NDN9.Hvcv-GdOoAyj6MtGKXKFr8Bz1sEozd2t-w0tR-UcU9M
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619543,
+  exp: 1797619843
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQzLCJleHAiOjE3OTc2MTk4NDN9.Hvcv-GdOoAyj6MtGKXKFr8Bz1sEozd2t-w0tR-UcU9M
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQzLCJleHAiOjE3OTc2MTk4NDN9.Hvcv-GdOoAyj6MtGKXKFr8Bz1sEozd2t-w0tR-UcU9M
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619543,
+  exp: 1797619843
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQzLCJleHAiOjE3OTc2MTk4NDN9.Hvcv-GdOoAyj6MtGKXKFr8Bz1sEozd2t-w0tR-UcU9M
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQzLCJleHAiOjE3OTc2MTk4NDN9.Hvcv-GdOoAyj6MtGKXKFr8Bz1sEozd2t-w0tR-UcU9M
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619543,
+  exp: 1797619843
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ0LCJleHAiOjE3OTc2MTk4NDR9.EVE35VD2fLBm5zv8OJ9bsaomePR6utxWud_Yh5rFCGU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ0LCJleHAiOjE3OTc2MTk4NDR9.EVE35VD2fLBm5zv8OJ9bsaomePR6utxWud_Yh5rFCGU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619544,
+  exp: 1797619844
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ0LCJleHAiOjE3OTc2MTk4NDR9.EVE35VD2fLBm5zv8OJ9bsaomePR6utxWud_Yh5rFCGU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ0LCJleHAiOjE3OTc2MTk4NDR9.EVE35VD2fLBm5zv8OJ9bsaomePR6utxWud_Yh5rFCGU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619544,
+  exp: 1797619844
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ0LCJleHAiOjE3OTc2MTk4NDR9.EVE35VD2fLBm5zv8OJ9bsaomePR6utxWud_Yh5rFCGU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ0LCJleHAiOjE3OTc2MTk4NDR9.EVE35VD2fLBm5zv8OJ9bsaomePR6utxWud_Yh5rFCGU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619544,
+  exp: 1797619844
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ0LCJleHAiOjE3OTc2MTk4NDR9.EVE35VD2fLBm5zv8OJ9bsaomePR6utxWud_Yh5rFCGU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ0LCJleHAiOjE3OTc2MTk4NDR9.EVE35VD2fLBm5zv8OJ9bsaomePR6utxWud_Yh5rFCGU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619544,
+  exp: 1797619844
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ0LCJleHAiOjE3OTc2MTk4NDR9.EVE35VD2fLBm5zv8OJ9bsaomePR6utxWud_Yh5rFCGU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ0LCJleHAiOjE3OTc2MTk4NDR9.EVE35VD2fLBm5zv8OJ9bsaomePR6utxWud_Yh5rFCGU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619544,
+  exp: 1797619844
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ1LCJleHAiOjE3OTc2MTk4NDV9.Dw6gSbOZUnGs4yDYK5vLYyF1r5KmFN3vvKDaGWai5g4
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ1LCJleHAiOjE3OTc2MTk4NDV9.Dw6gSbOZUnGs4yDYK5vLYyF1r5KmFN3vvKDaGWai5g4
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619545,
+  exp: 1797619845
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ1LCJleHAiOjE3OTc2MTk4NDV9.Dw6gSbOZUnGs4yDYK5vLYyF1r5KmFN3vvKDaGWai5g4
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ1LCJleHAiOjE3OTc2MTk4NDV9.Dw6gSbOZUnGs4yDYK5vLYyF1r5KmFN3vvKDaGWai5g4
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619545,
+  exp: 1797619845
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ1LCJleHAiOjE3OTc2MTk4NDV9.Dw6gSbOZUnGs4yDYK5vLYyF1r5KmFN3vvKDaGWai5g4
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ1LCJleHAiOjE3OTc2MTk4NDV9.Dw6gSbOZUnGs4yDYK5vLYyF1r5KmFN3vvKDaGWai5g4
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619545,
+  exp: 1797619845
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ1LCJleHAiOjE3OTc2MTk4NDV9.Dw6gSbOZUnGs4yDYK5vLYyF1r5KmFN3vvKDaGWai5g4
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ1LCJleHAiOjE3OTc2MTk4NDV9.Dw6gSbOZUnGs4yDYK5vLYyF1r5KmFN3vvKDaGWai5g4
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619545,
+  exp: 1797619845
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ1LCJleHAiOjE3OTc2MTk4NDV9.Dw6gSbOZUnGs4yDYK5vLYyF1r5KmFN3vvKDaGWai5g4
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ1LCJleHAiOjE3OTc2MTk4NDV9.Dw6gSbOZUnGs4yDYK5vLYyF1r5KmFN3vvKDaGWai5g4
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619545,
+  exp: 1797619845
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ2LCJleHAiOjE3OTc2MTk4NDZ9._x2No26uEbmpxCJFWiicyr5Lzu7bHkbdiCioIRjJH14
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ2LCJleHAiOjE3OTc2MTk4NDZ9._x2No26uEbmpxCJFWiicyr5Lzu7bHkbdiCioIRjJH14
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619546,
+  exp: 1797619846
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ2LCJleHAiOjE3OTc2MTk4NDZ9._x2No26uEbmpxCJFWiicyr5Lzu7bHkbdiCioIRjJH14
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ2LCJleHAiOjE3OTc2MTk4NDZ9._x2No26uEbmpxCJFWiicyr5Lzu7bHkbdiCioIRjJH14
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619546,
+  exp: 1797619846
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ2LCJleHAiOjE3OTc2MTk4NDZ9._x2No26uEbmpxCJFWiicyr5Lzu7bHkbdiCioIRjJH14
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ2LCJleHAiOjE3OTc2MTk4NDZ9._x2No26uEbmpxCJFWiicyr5Lzu7bHkbdiCioIRjJH14
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619546,
+  exp: 1797619846
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ2LCJleHAiOjE3OTc2MTk4NDZ9._x2No26uEbmpxCJFWiicyr5Lzu7bHkbdiCioIRjJH14
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ2LCJleHAiOjE3OTc2MTk4NDZ9._x2No26uEbmpxCJFWiicyr5Lzu7bHkbdiCioIRjJH14
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619546,
+  exp: 1797619846
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ2LCJleHAiOjE3OTc2MTk4NDZ9._x2No26uEbmpxCJFWiicyr5Lzu7bHkbdiCioIRjJH14
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ2LCJleHAiOjE3OTc2MTk4NDZ9._x2No26uEbmpxCJFWiicyr5Lzu7bHkbdiCioIRjJH14
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619546,
+  exp: 1797619846
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ3LCJleHAiOjE3OTc2MTk4NDd9.OvYUOQ69KqT6Q2pnxbCDNcWFUng-ptGOslwjOnIbBfs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ3LCJleHAiOjE3OTc2MTk4NDd9.OvYUOQ69KqT6Q2pnxbCDNcWFUng-ptGOslwjOnIbBfs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619547,
+  exp: 1797619847
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ3LCJleHAiOjE3OTc2MTk4NDd9.OvYUOQ69KqT6Q2pnxbCDNcWFUng-ptGOslwjOnIbBfs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ3LCJleHAiOjE3OTc2MTk4NDd9.OvYUOQ69KqT6Q2pnxbCDNcWFUng-ptGOslwjOnIbBfs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619547,
+  exp: 1797619847
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ3LCJleHAiOjE3OTc2MTk4NDd9.OvYUOQ69KqT6Q2pnxbCDNcWFUng-ptGOslwjOnIbBfs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ3LCJleHAiOjE3OTc2MTk4NDd9.OvYUOQ69KqT6Q2pnxbCDNcWFUng-ptGOslwjOnIbBfs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619547,
+  exp: 1797619847
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ3LCJleHAiOjE3OTc2MTk4NDd9.OvYUOQ69KqT6Q2pnxbCDNcWFUng-ptGOslwjOnIbBfs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ3LCJleHAiOjE3OTc2MTk4NDd9.OvYUOQ69KqT6Q2pnxbCDNcWFUng-ptGOslwjOnIbBfs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619547,
+  exp: 1797619847
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ3LCJleHAiOjE3OTc2MTk4NDd9.OvYUOQ69KqT6Q2pnxbCDNcWFUng-ptGOslwjOnIbBfs
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ3LCJleHAiOjE3OTc2MTk4NDd9.OvYUOQ69KqT6Q2pnxbCDNcWFUng-ptGOslwjOnIbBfs
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619547,
+  exp: 1797619847
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ4LCJleHAiOjE3OTc2MTk4NDh9.sW1U4If0oLYHMZ_RCAj-GM82jANUE4Dlw1zD6ZWMb-M
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ4LCJleHAiOjE3OTc2MTk4NDh9.sW1U4If0oLYHMZ_RCAj-GM82jANUE4Dlw1zD6ZWMb-M
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619548,
+  exp: 1797619848
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ4LCJleHAiOjE3OTc2MTk4NDh9.sW1U4If0oLYHMZ_RCAj-GM82jANUE4Dlw1zD6ZWMb-M
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ4LCJleHAiOjE3OTc2MTk4NDh9.sW1U4If0oLYHMZ_RCAj-GM82jANUE4Dlw1zD6ZWMb-M
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619548,
+  exp: 1797619848
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ4LCJleHAiOjE3OTc2MTk4NDh9.sW1U4If0oLYHMZ_RCAj-GM82jANUE4Dlw1zD6ZWMb-M
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ4LCJleHAiOjE3OTc2MTk4NDh9.sW1U4If0oLYHMZ_RCAj-GM82jANUE4Dlw1zD6ZWMb-M
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619548,
+  exp: 1797619848
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ4LCJleHAiOjE3OTc2MTk4NDh9.sW1U4If0oLYHMZ_RCAj-GM82jANUE4Dlw1zD6ZWMb-M
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ4LCJleHAiOjE3OTc2MTk4NDh9.sW1U4If0oLYHMZ_RCAj-GM82jANUE4Dlw1zD6ZWMb-M
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619548,
+  exp: 1797619848
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ4LCJleHAiOjE3OTc2MTk4NDh9.sW1U4If0oLYHMZ_RCAj-GM82jANUE4Dlw1zD6ZWMb-M
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ4LCJleHAiOjE3OTc2MTk4NDh9.sW1U4If0oLYHMZ_RCAj-GM82jANUE4Dlw1zD6ZWMb-M
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619548,
+  exp: 1797619848
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ5LCJleHAiOjE3OTc2MTk4NDl9.DuV-hyvIOQQoJqN4uamJpM4kqtM1QSehB-uzU_rtv-c
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ5LCJleHAiOjE3OTc2MTk4NDl9.DuV-hyvIOQQoJqN4uamJpM4kqtM1QSehB-uzU_rtv-c
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619549,
+  exp: 1797619849
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ5LCJleHAiOjE3OTc2MTk4NDl9.DuV-hyvIOQQoJqN4uamJpM4kqtM1QSehB-uzU_rtv-c
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ5LCJleHAiOjE3OTc2MTk4NDl9.DuV-hyvIOQQoJqN4uamJpM4kqtM1QSehB-uzU_rtv-c
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619549,
+  exp: 1797619849
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ5LCJleHAiOjE3OTc2MTk4NDl9.DuV-hyvIOQQoJqN4uamJpM4kqtM1QSehB-uzU_rtv-c
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ5LCJleHAiOjE3OTc2MTk4NDl9.DuV-hyvIOQQoJqN4uamJpM4kqtM1QSehB-uzU_rtv-c
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619549,
+  exp: 1797619849
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ5LCJleHAiOjE3OTc2MTk4NDl9.DuV-hyvIOQQoJqN4uamJpM4kqtM1QSehB-uzU_rtv-c
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ5LCJleHAiOjE3OTc2MTk4NDl9.DuV-hyvIOQQoJqN4uamJpM4kqtM1QSehB-uzU_rtv-c
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619549,
+  exp: 1797619849
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ5LCJleHAiOjE3OTc2MTk4NDl9.DuV-hyvIOQQoJqN4uamJpM4kqtM1QSehB-uzU_rtv-c
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTQ5LCJleHAiOjE3OTc2MTk4NDl9.DuV-hyvIOQQoJqN4uamJpM4kqtM1QSehB-uzU_rtv-c
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619549,
+  exp: 1797619849
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUwLCJleHAiOjE3OTc2MTk4NTB9.05VxHxzNKY9SBwx--CznV4UFmGOeN4D4AfgZsHGTIXE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUwLCJleHAiOjE3OTc2MTk4NTB9.05VxHxzNKY9SBwx--CznV4UFmGOeN4D4AfgZsHGTIXE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619550,
+  exp: 1797619850
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUwLCJleHAiOjE3OTc2MTk4NTB9.05VxHxzNKY9SBwx--CznV4UFmGOeN4D4AfgZsHGTIXE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUwLCJleHAiOjE3OTc2MTk4NTB9.05VxHxzNKY9SBwx--CznV4UFmGOeN4D4AfgZsHGTIXE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619550,
+  exp: 1797619850
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUwLCJleHAiOjE3OTc2MTk4NTB9.05VxHxzNKY9SBwx--CznV4UFmGOeN4D4AfgZsHGTIXE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUwLCJleHAiOjE3OTc2MTk4NTB9.05VxHxzNKY9SBwx--CznV4UFmGOeN4D4AfgZsHGTIXE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619550,
+  exp: 1797619850
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUwLCJleHAiOjE3OTc2MTk4NTB9.05VxHxzNKY9SBwx--CznV4UFmGOeN4D4AfgZsHGTIXE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUwLCJleHAiOjE3OTc2MTk4NTB9.05VxHxzNKY9SBwx--CznV4UFmGOeN4D4AfgZsHGTIXE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619550,
+  exp: 1797619850
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUwLCJleHAiOjE3OTc2MTk4NTB9.05VxHxzNKY9SBwx--CznV4UFmGOeN4D4AfgZsHGTIXE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUwLCJleHAiOjE3OTc2MTk4NTB9.05VxHxzNKY9SBwx--CznV4UFmGOeN4D4AfgZsHGTIXE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619550,
+  exp: 1797619850
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUxLCJleHAiOjE3OTc2MTk4NTF9.W3_nYdMcSJ5uV-sXzVmsDIKB2Ky3Yu9Dxgbb3qqL45k
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUxLCJleHAiOjE3OTc2MTk4NTF9.W3_nYdMcSJ5uV-sXzVmsDIKB2Ky3Yu9Dxgbb3qqL45k
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619551,
+  exp: 1797619851
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUxLCJleHAiOjE3OTc2MTk4NTF9.W3_nYdMcSJ5uV-sXzVmsDIKB2Ky3Yu9Dxgbb3qqL45k
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUxLCJleHAiOjE3OTc2MTk4NTF9.W3_nYdMcSJ5uV-sXzVmsDIKB2Ky3Yu9Dxgbb3qqL45k
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619551,
+  exp: 1797619851
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUxLCJleHAiOjE3OTc2MTk4NTF9.W3_nYdMcSJ5uV-sXzVmsDIKB2Ky3Yu9Dxgbb3qqL45k
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUxLCJleHAiOjE3OTc2MTk4NTF9.W3_nYdMcSJ5uV-sXzVmsDIKB2Ky3Yu9Dxgbb3qqL45k
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619551,
+  exp: 1797619851
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUxLCJleHAiOjE3OTc2MTk4NTF9.W3_nYdMcSJ5uV-sXzVmsDIKB2Ky3Yu9Dxgbb3qqL45k
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUxLCJleHAiOjE3OTc2MTk4NTF9.W3_nYdMcSJ5uV-sXzVmsDIKB2Ky3Yu9Dxgbb3qqL45k
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619551,
+  exp: 1797619851
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUxLCJleHAiOjE3OTc2MTk4NTF9.W3_nYdMcSJ5uV-sXzVmsDIKB2Ky3Yu9Dxgbb3qqL45k
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUxLCJleHAiOjE3OTc2MTk4NTF9.W3_nYdMcSJ5uV-sXzVmsDIKB2Ky3Yu9Dxgbb3qqL45k
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619551,
+  exp: 1797619851
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUyLCJleHAiOjE3OTc2MTk4NTJ9.rYrL7-tazYBSelbe_wS60j9LWIP_0BYHqa6_API0gIU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUyLCJleHAiOjE3OTc2MTk4NTJ9.rYrL7-tazYBSelbe_wS60j9LWIP_0BYHqa6_API0gIU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619552,
+  exp: 1797619852
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUyLCJleHAiOjE3OTc2MTk4NTJ9.rYrL7-tazYBSelbe_wS60j9LWIP_0BYHqa6_API0gIU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUyLCJleHAiOjE3OTc2MTk4NTJ9.rYrL7-tazYBSelbe_wS60j9LWIP_0BYHqa6_API0gIU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619552,
+  exp: 1797619852
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUyLCJleHAiOjE3OTc2MTk4NTJ9.rYrL7-tazYBSelbe_wS60j9LWIP_0BYHqa6_API0gIU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUyLCJleHAiOjE3OTc2MTk4NTJ9.rYrL7-tazYBSelbe_wS60j9LWIP_0BYHqa6_API0gIU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619552,
+  exp: 1797619852
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUyLCJleHAiOjE3OTc2MTk4NTJ9.rYrL7-tazYBSelbe_wS60j9LWIP_0BYHqa6_API0gIU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUyLCJleHAiOjE3OTc2MTk4NTJ9.rYrL7-tazYBSelbe_wS60j9LWIP_0BYHqa6_API0gIU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619552,
+  exp: 1797619852
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUyLCJleHAiOjE3OTc2MTk4NTJ9.rYrL7-tazYBSelbe_wS60j9LWIP_0BYHqa6_API0gIU
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUyLCJleHAiOjE3OTc2MTk4NTJ9.rYrL7-tazYBSelbe_wS60j9LWIP_0BYHqa6_API0gIU
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619552,
+  exp: 1797619852
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUzLCJleHAiOjE3OTc2MTk4NTN9.n5tnc2luUHPYM4lMe3BiwHb5xgbuyxCJvyK8mUiCrFo
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUzLCJleHAiOjE3OTc2MTk4NTN9.n5tnc2luUHPYM4lMe3BiwHb5xgbuyxCJvyK8mUiCrFo
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619553,
+  exp: 1797619853
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUzLCJleHAiOjE3OTc2MTk4NTN9.n5tnc2luUHPYM4lMe3BiwHb5xgbuyxCJvyK8mUiCrFo
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUzLCJleHAiOjE3OTc2MTk4NTN9.n5tnc2luUHPYM4lMe3BiwHb5xgbuyxCJvyK8mUiCrFo
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619553,
+  exp: 1797619853
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUzLCJleHAiOjE3OTc2MTk4NTN9.n5tnc2luUHPYM4lMe3BiwHb5xgbuyxCJvyK8mUiCrFo
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUzLCJleHAiOjE3OTc2MTk4NTN9.n5tnc2luUHPYM4lMe3BiwHb5xgbuyxCJvyK8mUiCrFo
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619553,
+  exp: 1797619853
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUzLCJleHAiOjE3OTc2MTk4NTN9.n5tnc2luUHPYM4lMe3BiwHb5xgbuyxCJvyK8mUiCrFo
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUzLCJleHAiOjE3OTc2MTk4NTN9.n5tnc2luUHPYM4lMe3BiwHb5xgbuyxCJvyK8mUiCrFo
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619553,
+  exp: 1797619853
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUzLCJleHAiOjE3OTc2MTk4NTN9.n5tnc2luUHPYM4lMe3BiwHb5xgbuyxCJvyK8mUiCrFo
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTUzLCJleHAiOjE3OTc2MTk4NTN9.n5tnc2luUHPYM4lMe3BiwHb5xgbuyxCJvyK8mUiCrFo
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619553,
+  exp: 1797619853
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU0LCJleHAiOjE3OTc2MTk4NTR9.DI4xVmD5H_opeW7LHO_oBb4XRBTHOOq0D8PUON6lAgE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU0LCJleHAiOjE3OTc2MTk4NTR9.DI4xVmD5H_opeW7LHO_oBb4XRBTHOOq0D8PUON6lAgE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619554,
+  exp: 1797619854
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU0LCJleHAiOjE3OTc2MTk4NTR9.DI4xVmD5H_opeW7LHO_oBb4XRBTHOOq0D8PUON6lAgE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU0LCJleHAiOjE3OTc2MTk4NTR9.DI4xVmD5H_opeW7LHO_oBb4XRBTHOOq0D8PUON6lAgE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619554,
+  exp: 1797619854
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU0LCJleHAiOjE3OTc2MTk4NTR9.DI4xVmD5H_opeW7LHO_oBb4XRBTHOOq0D8PUON6lAgE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU0LCJleHAiOjE3OTc2MTk4NTR9.DI4xVmD5H_opeW7LHO_oBb4XRBTHOOq0D8PUON6lAgE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619554,
+  exp: 1797619854
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU0LCJleHAiOjE3OTc2MTk4NTR9.DI4xVmD5H_opeW7LHO_oBb4XRBTHOOq0D8PUON6lAgE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU0LCJleHAiOjE3OTc2MTk4NTR9.DI4xVmD5H_opeW7LHO_oBb4XRBTHOOq0D8PUON6lAgE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619554,
+  exp: 1797619854
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU0LCJleHAiOjE3OTc2MTk4NTR9.DI4xVmD5H_opeW7LHO_oBb4XRBTHOOq0D8PUON6lAgE
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU0LCJleHAiOjE3OTc2MTk4NTR9.DI4xVmD5H_opeW7LHO_oBb4XRBTHOOq0D8PUON6lAgE
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619554,
+  exp: 1797619854
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU1LCJleHAiOjE3OTc2MTk4NTV9.ONk8dbeutpc5y-daYljKo5nTlwugZOFWb5EpY7LUxF8
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU1LCJleHAiOjE3OTc2MTk4NTV9.ONk8dbeutpc5y-daYljKo5nTlwugZOFWb5EpY7LUxF8
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619555,
+  exp: 1797619855
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU1LCJleHAiOjE3OTc2MTk4NTV9.ONk8dbeutpc5y-daYljKo5nTlwugZOFWb5EpY7LUxF8
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU1LCJleHAiOjE3OTc2MTk4NTV9.ONk8dbeutpc5y-daYljKo5nTlwugZOFWb5EpY7LUxF8
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619555,
+  exp: 1797619855
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU1LCJleHAiOjE3OTc2MTk4NTV9.ONk8dbeutpc5y-daYljKo5nTlwugZOFWb5EpY7LUxF8
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU1LCJleHAiOjE3OTc2MTk4NTV9.ONk8dbeutpc5y-daYljKo5nTlwugZOFWb5EpY7LUxF8
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619555,
+  exp: 1797619855
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU1LCJleHAiOjE3OTc2MTk4NTV9.ONk8dbeutpc5y-daYljKo5nTlwugZOFWb5EpY7LUxF8
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU1LCJleHAiOjE3OTc2MTk4NTV9.ONk8dbeutpc5y-daYljKo5nTlwugZOFWb5EpY7LUxF8
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619555,
+  exp: 1797619855
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU1LCJleHAiOjE3OTc2MTk4NTV9.ONk8dbeutpc5y-daYljKo5nTlwugZOFWb5EpY7LUxF8
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU1LCJleHAiOjE3OTc2MTk4NTV9.ONk8dbeutpc5y-daYljKo5nTlwugZOFWb5EpY7LUxF8
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619555,
+  exp: 1797619855
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU2LCJleHAiOjE3OTc2MTk4NTZ9.vxj22HVLfGJixTmizCHqRfHQsujOazMN6jY0m4gwPqg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU2LCJleHAiOjE3OTc2MTk4NTZ9.vxj22HVLfGJixTmizCHqRfHQsujOazMN6jY0m4gwPqg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619556,
+  exp: 1797619856
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU2LCJleHAiOjE3OTc2MTk4NTZ9.vxj22HVLfGJixTmizCHqRfHQsujOazMN6jY0m4gwPqg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU2LCJleHAiOjE3OTc2MTk4NTZ9.vxj22HVLfGJixTmizCHqRfHQsujOazMN6jY0m4gwPqg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619556,
+  exp: 1797619856
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU2LCJleHAiOjE3OTc2MTk4NTZ9.vxj22HVLfGJixTmizCHqRfHQsujOazMN6jY0m4gwPqg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU2LCJleHAiOjE3OTc2MTk4NTZ9.vxj22HVLfGJixTmizCHqRfHQsujOazMN6jY0m4gwPqg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619556,
+  exp: 1797619856
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU2LCJleHAiOjE3OTc2MTk4NTZ9.vxj22HVLfGJixTmizCHqRfHQsujOazMN6jY0m4gwPqg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU2LCJleHAiOjE3OTc2MTk4NTZ9.vxj22HVLfGJixTmizCHqRfHQsujOazMN6jY0m4gwPqg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619556,
+  exp: 1797619856
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU2LCJleHAiOjE3OTc2MTk4NTZ9.vxj22HVLfGJixTmizCHqRfHQsujOazMN6jY0m4gwPqg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU2LCJleHAiOjE3OTc2MTk4NTZ9.vxj22HVLfGJixTmizCHqRfHQsujOazMN6jY0m4gwPqg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619556,
+  exp: 1797619856
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU3LCJleHAiOjE3OTc2MTk4NTd9.YWepU-Y2brQ7ksyyOSzlYMWBkqSKtqKoLhUVDzqHKbg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU3LCJleHAiOjE3OTc2MTk4NTd9.YWepU-Y2brQ7ksyyOSzlYMWBkqSKtqKoLhUVDzqHKbg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619557,
+  exp: 1797619857
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU3LCJleHAiOjE3OTc2MTk4NTd9.YWepU-Y2brQ7ksyyOSzlYMWBkqSKtqKoLhUVDzqHKbg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU3LCJleHAiOjE3OTc2MTk4NTd9.YWepU-Y2brQ7ksyyOSzlYMWBkqSKtqKoLhUVDzqHKbg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619557,
+  exp: 1797619857
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU3LCJleHAiOjE3OTc2MTk4NTd9.YWepU-Y2brQ7ksyyOSzlYMWBkqSKtqKoLhUVDzqHKbg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU3LCJleHAiOjE3OTc2MTk4NTd9.YWepU-Y2brQ7ksyyOSzlYMWBkqSKtqKoLhUVDzqHKbg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619557,
+  exp: 1797619857
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU3LCJleHAiOjE3OTc2MTk4NTd9.YWepU-Y2brQ7ksyyOSzlYMWBkqSKtqKoLhUVDzqHKbg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU3LCJleHAiOjE3OTc2MTk4NTd9.YWepU-Y2brQ7ksyyOSzlYMWBkqSKtqKoLhUVDzqHKbg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619557,
+  exp: 1797619857
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU3LCJleHAiOjE3OTc2MTk4NTd9.YWepU-Y2brQ7ksyyOSzlYMWBkqSKtqKoLhUVDzqHKbg
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU3LCJleHAiOjE3OTc2MTk4NTd9.YWepU-Y2brQ7ksyyOSzlYMWBkqSKtqKoLhUVDzqHKbg
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619557,
+  exp: 1797619857
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU4LCJleHAiOjE3OTc2MTk4NTh9.W8nZDZtMITK43R6og6ETwzrsSHtbMJ5rIFdRAypU-jo
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU4LCJleHAiOjE3OTc2MTk4NTh9.W8nZDZtMITK43R6og6ETwzrsSHtbMJ5rIFdRAypU-jo
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619558,
+  exp: 1797619858
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU4LCJleHAiOjE3OTc2MTk4NTh9.W8nZDZtMITK43R6og6ETwzrsSHtbMJ5rIFdRAypU-jo
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU4LCJleHAiOjE3OTc2MTk4NTh9.W8nZDZtMITK43R6og6ETwzrsSHtbMJ5rIFdRAypU-jo
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619558,
+  exp: 1797619858
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU4LCJleHAiOjE3OTc2MTk4NTh9.W8nZDZtMITK43R6og6ETwzrsSHtbMJ5rIFdRAypU-jo
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU4LCJleHAiOjE3OTc2MTk4NTh9.W8nZDZtMITK43R6og6ETwzrsSHtbMJ5rIFdRAypU-jo
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619558,
+  exp: 1797619858
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU4LCJleHAiOjE3OTc2MTk4NTh9.W8nZDZtMITK43R6og6ETwzrsSHtbMJ5rIFdRAypU-jo
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU4LCJleHAiOjE3OTc2MTk4NTh9.W8nZDZtMITK43R6og6ETwzrsSHtbMJ5rIFdRAypU-jo
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619558,
+  exp: 1797619858
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU4LCJleHAiOjE3OTc2MTk4NTh9.W8nZDZtMITK43R6og6ETwzrsSHtbMJ5rIFdRAypU-jo
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU4LCJleHAiOjE3OTc2MTk4NTh9.W8nZDZtMITK43R6og6ETwzrsSHtbMJ5rIFdRAypU-jo
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619558,
+  exp: 1797619858
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU5LCJleHAiOjE3OTc2MTk4NTl9.eUTefo2td5diPF1LFW-OFH0JPcF531F-YWqSo8iF-T0
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU5LCJleHAiOjE3OTc2MTk4NTl9.eUTefo2td5diPF1LFW-OFH0JPcF531F-YWqSo8iF-T0
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619559,
+  exp: 1797619859
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU5LCJleHAiOjE3OTc2MTk4NTl9.eUTefo2td5diPF1LFW-OFH0JPcF531F-YWqSo8iF-T0
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU5LCJleHAiOjE3OTc2MTk4NTl9.eUTefo2td5diPF1LFW-OFH0JPcF531F-YWqSo8iF-T0
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619559,
+  exp: 1797619859
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU5LCJleHAiOjE3OTc2MTk4NTl9.eUTefo2td5diPF1LFW-OFH0JPcF531F-YWqSo8iF-T0
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU5LCJleHAiOjE3OTc2MTk4NTl9.eUTefo2td5diPF1LFW-OFH0JPcF531F-YWqSo8iF-T0
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619559,
+  exp: 1797619859
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU5LCJleHAiOjE3OTc2MTk4NTl9.eUTefo2td5diPF1LFW-OFH0JPcF531F-YWqSo8iF-T0
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU5LCJleHAiOjE3OTc2MTk4NTl9.eUTefo2td5diPF1LFW-OFH0JPcF531F-YWqSo8iF-T0
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619559,
+  exp: 1797619859
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU5LCJleHAiOjE3OTc2MTk4NTl9.eUTefo2td5diPF1LFW-OFH0JPcF531F-YWqSo8iF-T0
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTU5LCJleHAiOjE3OTc2MTk4NTl9.eUTefo2td5diPF1LFW-OFH0JPcF531F-YWqSo8iF-T0
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619559,
+  exp: 1797619859
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTYwLCJleHAiOjE3OTc2MTk4NjB9.P3-sk5S8RSHar9m_gKALXEX4oSJ4ylRP3pUCZPXdf0k
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTYwLCJleHAiOjE3OTc2MTk4NjB9.P3-sk5S8RSHar9m_gKALXEX4oSJ4ylRP3pUCZPXdf0k
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619560,
+  exp: 1797619860
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTYwLCJleHAiOjE3OTc2MTk4NjB9.P3-sk5S8RSHar9m_gKALXEX4oSJ4ylRP3pUCZPXdf0k
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTYwLCJleHAiOjE3OTc2MTk4NjB9.P3-sk5S8RSHar9m_gKALXEX4oSJ4ylRP3pUCZPXdf0k
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619560,
+  exp: 1797619860
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTYwLCJleHAiOjE3OTc2MTk4NjB9.P3-sk5S8RSHar9m_gKALXEX4oSJ4ylRP3pUCZPXdf0k
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTYwLCJleHAiOjE3OTc2MTk4NjB9.P3-sk5S8RSHar9m_gKALXEX4oSJ4ylRP3pUCZPXdf0k
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619560,
+  exp: 1797619860
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTYwLCJleHAiOjE3OTc2MTk4NjB9.P3-sk5S8RSHar9m_gKALXEX4oSJ4ylRP3pUCZPXdf0k
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjE5NTYwLCJleHAiOjE3OTc2MTk4NjB9.P3-sk5S8RSHar9m_gKALXEX4oSJ4ylRP3pUCZPXdf0k
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797619560,
+  exp: 1797619860
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1002 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1002, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1002.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1002 from own DB.

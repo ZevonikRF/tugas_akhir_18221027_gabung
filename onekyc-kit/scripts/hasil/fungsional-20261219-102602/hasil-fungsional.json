@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "started_at": "2026-12-19 10:26:03.833",
+    "node": "v22.20.0",
+    "platform": "win32 x64",
+    "argv": "",
+    "kind": "FUNGSIONAL",
+    "rpc": "http://127.0.0.1:8546",
+    "root": "E:\\Stuff\\Tugas\\Tugas Akhir\\onekyc-kit-asis-tobe-rev",
+    "finished_at": "2026-12-19 10:26:43.328"
+  },
+  "results": [
+    {
+      "id": "F-01",
+      "fr": "pembanding",
+      "title": "As-is: re-use berhasil dan hash cocok",
+      "pass": true,
+      "evidence": {
+        "client": 1023,
+        "http": 200,
+        "match": true,
+        "stage_error": null
+      }
+    },
+    {
+      "id": "F-02",
+      "fr": "FR01",
+      "title": "Onboarding to-be: portal nasabah hanya menyimpan status; amplop di Home Bank",
+      "pass": true,
+      "evidence": {
+        "client": 1024,
+        "cp_kolom_rahasia_terisi": "(tidak ada)",
+        "cp_kyc_status": "success",
+        "homebank_kolom_amplop": "encrypted_bundle, iv, auth_tag, wrapped_dek",
+        "homebank_is_home_bank": 1,
+        "wrapped_dek_format_kek": true,
+        "pratinjau_nasabah_via_gateway": 200
+      }
+    },
+    {
+      "id": "F-03",
+      "fr": "FR02",
+      "title": "Setiap bank memiliki dan mendaftarkan kuncinya sendiri",
+      "pass": true,
+      "evidence": {
+        "bank_A": {
+          "alamat": "0x3c25db928B913d8d32569a76dc3A980E8C4b8670",
+          "kunci_terdaftar": true,
+          "cocok_dengan_kunci_privat_bank": true,
+          "panjang_kunci_bit": 3072,
+          "sidik_jari_sha256": "97fd2b076411ed5c"
+        },
+        "bank_B": {
+          "alamat": "0x251Ae9000E8B8e70E0E62965e552e5D7519ea378",
+          "kunci_terdaftar": true,
+          "cocok_dengan_kunci_privat_bank": true,
+          "panjang_kunci_bit": 3072,
+          "sidik_jari_sha256": "6bb33a29cb9f9d90"
+        },
+        "kek_home_bank_256_bit": true,
+        "kunci_tiap_bank_berbeda": true
+      }
+    },
+    {
+      "id": "F-04",
+      "fr": "FR03",
+      "title": "Re-use to-be berhasil tanpa portal nasabah di jalurnya",
+      "pass": true,
+      "evidence": {
+        "http": 200,
+        "match": true,
+        "keyMode": "per_recipient",
+        "tahap": "t_fetch_ms, t_unwrap_ms, t_decrypt_ms, t_hash_ms",
+        "endpoint_kunci_portal_nasabah": 410
+      }
+    },
+    {
+      "id": "F-05",
+      "fr": "FR04",
+      "title": "Partisipasi on-chain diperiksa sebelum pelepasan dan tercatat di log akses",
+      "pass": true,
+      "evidence": {
+        "bukan_peserta_http": 403,
+        "peserta_http": 200,
+        "log_denied": {
+          "reason": "Access Denied: requesting bank is not a paying participant for this client (on-chain).",
+          "purpose": "reuse"
+        },
+        "log_granted": {
+          "reason": null,
+          "purpose": "reuse"
+        }
+      }
+    },
+    {
+      "id": "F-06",
+      "fr": "FR05",
+      "title": "DEK terbungkus hanya dapat dibuka kunci privat bank penerima",
+      "pass": true,
+      "evidence": {
+        "dibuka_kunci_privat_bank_B": true,
+        "bundel_terdekripsi_dengan_dek": true,
+        "dibuka_kunci_privat_bank_A": "gagal (diharapkan)"
+      }
+    }
+  ]
+}

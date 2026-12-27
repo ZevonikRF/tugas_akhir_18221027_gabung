@@ -1,0 +1,39 @@
+
+===== 2026-12-19 05:38:23.387 start Bank A KEY_MODE=central =====
+[ONEKYC-TOBE] KEY_MODE = central
+[ETH Setup BANK A] Connected to contract 0x5FbDB2315678afecb367f032d93F642f64180aa3 with signer 0x3c25db928B913d8d32569a76dc3A980E8C4b8670
+🚀 BANK A backend running on http://localhost:4000
+✅ Connected to MySQL banka_portal
+[Bank A - sendToChain] Processing request_id: 14, client_id: 1011, status_request: 'new'
+[Bank A - sendToChain] Data for Hashing/Bundling - ClientID 1011:
+  finalCustomerKtp (len 51222, prefix 70): data:image/png;base64,rwYgA/NpkVYr8fyAPuSmXxTMlutB/fnlCiOvu6ILu3RQH25T...
+  finalCustomerKyc (len 102428, prefix 70): data:application/pdf;base64,PYaMVauaTaw5iOUJ+PxPkAPpzu4ocKxjZItPG71nKF...
+[Bank A - sendToChain] For client 1011: HashKTP to be sent: 0x8fd8e501bfccb80cbeaf98466188873a4de81fa2f8224625fa8f34501e99dd50, HashKYC to be sent: 0x5aba38dce9cb1132fb7b1338aeb7daddd4210f8ecec17f64f01682cebfc9d15f
+[Bank A - sendToChain] Client 1011: DB status_request 'new', On-chain version count: 0.
+[Bank A - sendToChain] Determined ETH amount for request 14: 1.0 ETH.
+[Bank A - toChain - callAddKycVersion] For clientId 1011: ETH: 1.0, On-chain status: 'verified', HashKTP: 0x8fd8e501bfccb80cbeaf98466188873a4de81fa2f8224625fa8f34501e99dd50, HashKYC: 0x5aba38dce9cb1132fb7b1338aeb7daddd4210f8ecec17f64f01682cebfc9d15f
+[Bank A - toChain - callAddKycVersion] Tx sent for clientId 1011, hash: 0x4a9ae63a29651688469149470dbf5b2eb1c8ca35ff8165d101565eb44ebfb164. Waiting for mining...
+[Bank A - toChain - callAddKycVersion] Tx MINED for clientId 1011. Execution Time: 4.198 seconds.
+[GAS] Could not calculate gas fee from receipt.
+[Bank A - toChain - callAddKycVersion] Tx mined receipt status: Success
+[Bank A - sendToChain] On-chain call for request 14 completed in 4.198 seconds.
+[DB Logger] Attempting to log tx 0x4a9ae63a29651688469149470dbf5b2eb1c8ca35ff8165d101565eb44ebfb164 for request 14.
+[DB Logger] Successfully logged tx 0x4a9ae63a29651688469149470dbf5b2eb1c8ca35ff8165d101565eb44ebfb164. DB write took: 2ms.
+[BANK A - toChain - syncBundleWithCP] Calling CP (http://localhost:3002/internal/sync-kyc-bundle) for user 1011.
+[BANK A - toChain - syncBundleWithCP] Received new bundle from CP for user 1011.
+[BANK A - toChain - syncBundleWithCP] Successfully updated bankb_portal.user_profiles for user_id 1011.
+[Bank A - sendToChain] Successfully executed CP bundle sync for client 1011 after on-chain update.
+[Bank A - toChain - updateRequestStatus] Request 14 status updated to success
+[Bank A - sendToChain] Successfully processed KYC for request 14 (client 1011) on-chain and synced with CP. Tx: 0x4a9ae63a29651688469149470dbf5b2eb1c8ca35ff8165d101565eb44ebfb164, Version: 1
+
+===== 2026-12-19 05:47:45.672 start Bank A KEY_MODE=central =====
+[ONEKYC-TOBE] KEY_MODE = central
+[ETH Setup BANK A] Connected to contract 0x5FbDB2315678afecb367f032d93F642f64180aa3 with signer 0x3c25db928B913d8d32569a76dc3A980E8C4b8670
+🚀 BANK A backend running on http://localhost:4000
+✅ Connected to MySQL banka_portal
+
+===== 2026-12-19 05:50:47.262 start Bank A KEY_MODE=central =====
+[ONEKYC-TOBE] KEY_MODE = central
+[ETH Setup BANK A] Connected to contract 0x5FbDB2315678afecb367f032d93F642f64180aa3 with signer 0x3c25db928B913d8d32569a76dc3A980E8C4b8670
+🚀 BANK A backend running on http://localhost:4000
+✅ Connected to MySQL banka_portal

@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "started_at": "2026-12-19 03:24:10.930",
+    "node": "v22.20.0",
+    "platform": "win32 x64",
+    "argv": "--faults cp,gateway",
+    "kind": "NF04",
+    "k6": "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+    "rpc": "http://127.0.0.1:8546",
+    "root": "E:\\Stuff\\Tugas\\Tugas Akhir\\onekyc-kit-asis-tobe-rev",
+    "modes": [
+      "central",
+      "per_recipient"
+    ],
+    "rate": 10,
+    "duration_s": 1800,
+    "faults": [
+      "CP",
+      "GA"
+    ],
+    "fault_at_s": [
+      600,
+      1200
+    ],
+    "restart_delay_s": 5,
+    "min_success": 0.99,
+    "max_mttr_s": 60,
+    "access_log": "ON",
+    "finished_at": "2026-12-19 04:24:45.066"
+  },
+  "runs": [
+    {
+      "mode": "central",
+      "label": "as-is",
+      "client": 1007,
+      "rate": 10,
+      "duration_s": 1800,
+      "k6": {
+        "offered_rps": 10,
+        "duration_s": 1800,
+        "iterations": 18001,
+        "dropped": 0,
+        "passes": 17889,
+        "fails": 112,
+        "success_rate": 0.9937781234375868,
+        "achieved_rps": 9.938333333333333,
+        "completed_rps": 10.000555555555556,
+        "dropped_ratio": 0,
+        "k6_p95_ms": 158,
+        "k6_p99_ms": 243,
+        "k6_med_ms": 127,
+        "max_vus": 20,
+        "test_run_ms": 1800288.3214
+      },
+      "server_rows": 18001,
+      "ok": 17889,
+      "failed": 112,
+      "success_rate": 0.9937781234375868,
+      "errors": {
+        "key": 56,
+        "fetch": 56
+      },
+      "faults": [
+        {
+          "service": "CP",
+          "title": "Customer Portal",
+          "down_t": 1797626065599,
+          "up_t": 1797626071237,
+          "down_at": "2026-12-19 03:34:25.599",
+          "up_at": "2026-12-19 03:34:31.237",
+          "restart_ms": 636,
+          "impacted": true,
+          "n": 5999,
+          "failed": 55,
+          "errors": {
+            "key": 55
+          },
+          "first_fail_t": 1797626065687,
+          "last_fail_t": 1797626071089,
+          "recovered_t": 1797626071352,
+          "recovered": true,
+          "ttr_ms": 5665,
+          "after_up_ms": 115
+        },
+        {
+          "service": "GA",
+          "title": "Gateway Bank A",
+          "down_t": 1797626665653,
+          "up_t": 1797626671294,
+          "down_at": "2026-12-19 03:44:25.653",
+          "up_at": "2026-12-19 03:44:31.294",
+          "restart_ms": 631,
+          "impacted": true,
+          "n": 6003,
+          "failed": 56,
+          "errors": {
+            "fetch": 56
+          },
+          "first_fail_t": 1797626665659,
+          "last_fail_t": 1797626671159,
+          "recovered_t": 1797626671408,
+          "recovered": true,
+          "ttr_ms": 5749,
+          "after_up_ms": 114
+        }
+      ],
+      "mttr_ms": 5707,
+      "unrecovered": 0,
+      "pass_success": true,
+      "pass_mttr": true
+    },
+    {
+      "mode": "per_recipient",
+      "label": "to-be",
+      "client": 1008,
+      "rate": 10,
+      "duration_s": 1800,
+      "k6": {
+        "offered_rps": 10,
+        "duration_s": 1800,
+        "iterations": 18001,
+        "dropped": 0,
+        "passes": 17946,
+        "fails": 55,
+        "success_rate": 0.9969446141881007,
+        "achieved_rps": 9.97,
+        "completed_rps": 10.000555555555556,
+        "dropped_ratio": 0,
+        "k6_p95_ms": 201,
+        "k6_p99_ms": 225,
+        "k6_med_ms": 151,
+        "max_vus": 20,
+        "test_run_ms": 1800266.6832
+      },
+      "server_rows": 18001,
+      "ok": 17946,
+      "failed": 55,
+      "success_rate": 0.9969446141881007,
+      "errors": {
+        "fetch": 55
+      },
+      "faults": [
+        {
+          "service": "CP",
+          "title": "Customer Portal",
+          "down_t": 1797627882505,
+          "up_t": 1797627888134,
+          "down_at": "2026-12-19 04:04:42.505",
+          "up_at": "2026-12-19 04:04:48.134",
+          "restart_ms": 620,
+          "impacted": false,
+          "failed": 0,
+          "n": 6000,
+          "first_fail_t": null,
+          "last_fail_t": null,
+          "recovered_t": null,
+          "ttr_ms": 0,
+          "after_up_ms": null,
+          "recovered": true
+        },
+        {
+          "service": "GA",
+          "title": "Gateway Bank A",
+          "down_t": 1797628482543,
+          "up_t": 1797628488022,
+          "down_at": "2026-12-19 04:14:42.543",
+          "up_at": "2026-12-19 04:14:48.022",
+          "restart_ms": 478,
+          "impacted": true,
+          "n": 6003,
+          "failed": 55,
+          "errors": {
+            "fetch": 55
+          },
+          "first_fail_t": 1797628482543,
+          "last_fail_t": 1797628487930,
+          "recovered_t": 1797628488251,
+          "recovered": true,
+          "ttr_ms": 5708,
+          "after_up_ms": 229
+        }
+      ],
+      "mttr_ms": 5708,
+      "unrecovered": 0,
+      "pass_success": true,
+      "pass_mttr": true
+    }
+  ]
+}

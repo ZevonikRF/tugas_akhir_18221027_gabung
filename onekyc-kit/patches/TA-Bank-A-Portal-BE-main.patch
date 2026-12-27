@@ -1,0 +1,807 @@
+diff -ruN '--exclude=node_modules' '--exclude=uploads' '--exclude=.env' work/orig/TA-Bank-A-Portal-BE-main/gateaway/index.js onekyc-kit/tests/.work/repos/TA-Bank-A-Portal-BE-main/gateaway/index.js
+--- TA-Bank-A-Portal-BE-main/gateaway/index.js	2025-06-23 05:49:08.000000000 +0700
++++ TA-Bank-A-Portal-BE-main/gateaway/index.js	2026-12-03 19:04:44.783329128 +0700
+@@ -16,6 +16,9 @@
+   KNOWN_BANK_GATEWAYS,
+ } = require("./config");
+ const artifact = require("../abi/KycRegistryV3.json"); // Assuming this ABI is in bank-a/backend/abi
++// [ONEKYC-TOBE] saklar arsitektur as-is / to-be
++const { KEY_MODE } = require("../utils/keyEnvelope");
++const { serveEnvelope, servePreview } = require("./perRecipient");
+ 
+ const app = express();
+ const provider = new ethers.JsonRpcProvider(CHAIN_RPC);
+@@ -156,6 +159,16 @@
+       console.log(
+         `[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: ${clientId} from own DB.`
+       );
++      // [ONEKYC-TOBE] to-be: cek peserta on-chain + bungkus DEK untuk bank peminta
++      if (KEY_MODE() === "per_recipient") {
++        return serveEnvelope(req, res, {
++          clientId,
++          requester: originalRequesterAddress,
++          selfAddress: myGatewayIdentityAddress,
++          contract,
++          provider,
++        });
++      }
+       connection.query(ENCRYPTED_BUNDLE_SQL, [clientId], (dbErr, rows) => {
+         if (dbErr) {
+           console.error(
+@@ -302,6 +315,10 @@
+   }
+ });
+ 
++// [ONEKYC-TOBE] pratinjau data nasabah untuk Customer Portal (revisi KF-CP-09)
++app.get("/customer-preview/:clientId", servePreview);
++console.log(`[ONEKYC-TOBE] Gateway KEY_MODE = ${KEY_MODE()}`);
++
+ app.listen(PORT, () => {
+   console.log(`Bank A Gateway listening on http://localhost:${PORT}`);
+   connection.getConnection((err, conn) => {
+diff -ruN '--exclude=node_modules' '--exclude=uploads' '--exclude=.env' work/orig/TA-Bank-A-Portal-BE-main/gateaway/perRecipient.js onekyc-kit/tests/.work/repos/TA-Bank-A-Portal-BE-main/gateaway/perRecipient.js
+--- TA-Bank-A-Portal-BE-main/gateaway/perRecipient.js	1970-01-01 07:00:00.000000000 +0700
++++ TA-Bank-A-Portal-BE-main/gateaway/perRecipient.js	2026-12-03 18:53:51.993495236 +0700
+@@ -0,0 +1,111 @@
++// gateaway/perRecipient.js
++// -----------------------------------------------------------------------------
++// [ONEKYC-TOBE] Penyajian bundle oleh Gateway Home Bank pada KEY_MODE=per_recipient.
++//
++// Perbedaan dengan as-is:
++//   1. Pemeriksaan peserta on-chain (getParticipatingBanks) dilakukan DI SINI,
++//      karena pelepasan kunci kini terjadi di Gateway, bukan di Customer Portal.
++//      (Pada as-is, Gateway menyajikan ciphertext ke peminta mana pun yang
++//       memegang JWT; penjaga aksesnya ada di Customer Portal.)
++//   2. DEK dibuka dengan KEK, lalu dibungkus dengan kunci publik bank peminta.
++//      Meskipun JWT antarbank bisa dipalsukan (secret bersama), DEK hanya
++//      dapat dibuka oleh pemilik kunci privat alamat yang diklaim.
++// -----------------------------------------------------------------------------
++const { performance } = require("perf_hooks");
++const connection = require("../dbConnection");
++const { unwrapWithKek, wrapForBank, getBankPublicKey, decryptBundle } = require("../utils/keyEnvelope");
++
++const ENVELOPE_SQL = `SELECT encrypted_bundle, iv, auth_tag, wrapped_dek, version
++                        FROM user_profiles WHERE user_id = ? AND is_home_bank = 1`;
++
++function q(sql, params) {
++  return new Promise((ok, nok) => connection.query(sql, params, (e, r) => (e ? nok(e) : ok(r))));
++}
++
++function logAccess({ userId, requester, purpose, result, reason, t0 }) {
++  if (process.env.GATEWAY_ACCESS_LOG === "0") return;
++  connection.query(
++    `INSERT INTO bundle_access_log (user_id, key_mode, requester_address, purpose, result, reason, duration_ms)
++     VALUES (?, 'per_recipient', ?, ?, ?, ?, ?)`,
++    [userId, requester || null, purpose, result, reason || null, +(performance.now() - t0).toFixed(3)],
++    (err) => err && console.warn("[ONEKYC-TOBE] bundle_access_log tidak tertulis:", err.code || err.message)
++  );
++}
++
++async function loadEnvelope(clientId) {
++  const rows = await q(ENVELOPE_SQL, [clientId]);
++  if (!rows.length || !rows[0].encrypted_bundle || !rows[0].wrapped_dek) return null;
++  return rows[0];
++}
++
++// GET /kyc-files/:clientId  (dipanggil setelah authMw dan setelah Gateway
++// memastikan dirinya adalah Home Bank nasabah ini)
++async function serveEnvelope(req, res, { clientId, requester, selfAddress, contract, provider }) {
++  const t0 = performance.now();
++  const deny = (status, reason) => {
++    logAccess({ userId: clientId, requester, purpose: "reuse", result: "denied", reason, t0 });
++    return res.status(status).json({ error: reason });
++  };
++  try {
++    if (requester !== selfAddress) {
++      const banks = (await contract.getParticipatingBanks(clientId)).map((a) => a.toLowerCase());
++      if (!banks.includes(requester)) {
++        return deny(403, "Access Denied: requesting bank is not a paying participant for this client (on-chain).");
++      }
++    }
++    const pubKey = await getBankPublicKey(requester, provider);
++    if (!pubKey) return deny(403, "Access Denied: requesting bank has no registered encryption public key.");
++
++    const env = await loadEnvelope(clientId);
++    if (!env) return deny(404, "KYC envelope not found for this client in Home Bank DB.");
++
++    const dek = unwrapWithKek(env.wrapped_dek);
++    const wrappedDek = wrapForBank(dek, pubKey);
++    dek.fill(0);
++
++    logAccess({ userId: clientId, requester, purpose: "reuse", result: "granted", t0 });
++    return res.json({
++      keyMode: "per_recipient",
++      alg: "AES-256-GCM+RSA-OAEP-256",
++      version: env.version,
++      encryptedBundle: env.encrypted_bundle,
++      iv: env.iv,
++      authTag: env.auth_tag,
++      wrappedDek,
++    });
++  } catch (e) {
++    console.error("[ONEKYC-TOBE Gateway] serveEnvelope error:", e);
++    logAccess({ userId: clientId, requester, purpose: "reuse", result: "error", reason: e.message.slice(0, 250), t0 });
++    return res.status(500).json({ error: "Gateway failed to prepare KYC envelope.", detail: e.message });
++  }
++}
++
++// GET /customer-preview/:clientId  (revisi KF-CP-09)
++// Hanya untuk Customer Portal (header X-API-Key = CP_PREVIEW_API_KEY).
++// Data dikirim sekali untuk ditampilkan, tidak disimpan oleh Customer Portal.
++async function servePreview(req, res) {
++  const t0 = performance.now();
++  const clientId = Number(req.params.clientId);
++  const key = process.env.CP_PREVIEW_API_KEY;
++  if (!key || req.header("X-API-Key") !== key) {
++    logAccess({ userId: clientId || 0, requester: "customer-portal", purpose: "preview", result: "denied", reason: "bad api key", t0 });
++    return res.status(401).json({ error: "Invalid preview API key." });
++  }
++  try {
++    const env = await loadEnvelope(clientId);
++    if (!env) return res.status(404).json({ error: "KYC envelope not found." });
++    const dek = unwrapWithKek(env.wrapped_dek);
++    const bundle = JSON.parse(
++      decryptBundle({ ciphertextHex: env.encrypted_bundle, ivHex: env.iv, authTagHex: env.auth_tag }, dek)
++    );
++    dek.fill(0);
++    logAccess({ userId: clientId, requester: "customer-portal", purpose: "preview", result: "granted", t0 });
++    res.setHeader("Cache-Control", "no-store");
++    return res.json({ ktpData: bundle.ktpData, kycData: bundle.kycData, version: env.version });
++  } catch (e) {
++    console.error("[ONEKYC-TOBE Gateway] servePreview error:", e);
++    return res.status(500).json({ error: "Gateway failed to prepare preview.", detail: e.message });
++  }
++}
++
++module.exports = { serveEnvelope, servePreview };
+diff -ruN '--exclude=node_modules' '--exclude=uploads' '--exclude=.env' work/orig/TA-Bank-A-Portal-BE-main/index.js onekyc-kit/tests/.work/repos/TA-Bank-A-Portal-BE-main/index.js
+--- TA-Bank-A-Portal-BE-main/index.js	2025-06-23 05:49:08.000000000 +0700
++++ TA-Bank-A-Portal-BE-main/index.js	2026-12-03 19:04:44.781868193 +0700
+@@ -13,7 +13,11 @@
+ const fs = require("fs");
+ 
+ const jwt = require("jsonwebtoken");
+-const { aesEncrypt, aesDecrypt } = require("./utils/cryptoUtils"); // <--- REQUIRE DECRYPT FUNCTION
++const { aesEncrypt, aesDecrypt } = require("./utils/cryptoUtils");
++// [ONEKYC-TOBE] saklar arsitektur as-is / to-be
++const { KEY_MODE } = require("./utils/keyEnvelope");
++const { acquireAndDecryptBundle, logReuseStages } = require("./utils/reuseFetch");
++console.log(`[ONEKYC-TOBE] KEY_MODE = ${KEY_MODE()}`); // <--- REQUIRE DECRYPT FUNCTION
+ 
+ const app = express();
+ const allowedOrigins = [
+@@ -1216,157 +1220,32 @@
+         });
+       }
+ 
+-      // 1. Securely request the customerDecryptKey from Customer Portal Backend
+-      let customerDecryptKey;
+-      const keyRequestUrl = `${customerPortalInternalApiUrl}/request-decryption-key`; // CP's internal API
++      // ===== [ONEKYC-TOBE] Ambil kunci + bundle + dekripsi sesuai KEY_MODE =====
++      // central       : minta decrypt_key ke Customer Portal (perilaku as-is)
++      // per_recipient : DEK dibungkus Gateway untuk kunci publik bank ini (to-be)
++      let decryptedKtpDataUri, decryptedKycDataUri;
++      const reuseTimings = {};
+       try {
+-        console.log(
+-          `[FETCH-REUSE DEBUG] 2.1. Requesting decrypt_key for user ${clientId} from CP (${keyRequestUrl}) as bank ${thisBankIdentifier}`
+-        );
+-        const cpResponse = await fetch(keyRequestUrl, {
+-          method: "POST",
+-          headers: {
+-            "Content-Type": "application/json",
+-            "X-API-Key": customerPortalApiKey,
+-          },
+-          body: JSON.stringify({
+-            userId: Number(clientId) /* CP expects userId */,
+-          }),
++        const acquired = await acquireAndDecryptBundle({
++          clientId,
++          homeBankCode: actualHomeBankCode,
++          requesterAddress: thisBankSignerAddress,
++          gatewayUrlFor: getGatewayApiBaseUrl,
++          timings: reuseTimings,
+         });
+-        const keyData = await cpResponse.json();
+-        if (!cpResponse.ok) {
+-          console.error(
+-            `[FETCH-REUSE DEBUG] 2.3. Failed to get decrypt_key from CP. Status: ${cpResponse.status}`,
+-            keyData
+-          );
+-          return res.status(502).json({
+-            error: "Failed to obtain decryption key from Customer Portal.",
+-            detail: keyData.error,
+-          });
+-        }
+-        customerDecryptKey = keyData.decryptKey;
+-        if (!customerDecryptKey)
+-          throw new Error(
+-            "Customer Portal did not return a valid decryption key."
+-          );
+-        // In bank-a/backend/index.js
+-        console.log(
+-          `[FETCH-REUSE DEBUG] 2.4. Successfully obtained customerDecryptKey (first 6 chars): ${customerDecryptKey.substring(
+-            0,
+-            6
+-          )}...`
+-        );
+-      } catch (keyReqError) {
+-        console.error(
+-          "[FETCH-REUSE DEBUG] 2.5. Error requesting/processing decryption key from CP:",
+-          keyReqError
+-        );
+-        return res.status(500).json({
+-          error: "Could not obtain necessary decryption key.",
+-          detail: keyReqError.message,
++        decryptedKtpDataUri = acquired.ktpData;
++        decryptedKycDataUri = acquired.kycData;
++      } catch (e) {
++        console.error(`[ONEKYC-TOBE] Re-use gagal pada tahap ${e.stage || "unknown"}:`, e.message, e.detail || "");
++        logReuseStages({
++          requestId, clientId, ok: false, errorStage: e.stage || "unknown",
++          timings: reuseTimings, totalMs: performance.now() - startTime,
+         });
+-      }
+-
+-      // 2. Determine Home Bank's Gateway URL
+-      const homeBankGatewayUrl = getGatewayApiBaseUrl(actualHomeBankCode); // e.g., BANK_A -> http://localhost:4100
+-      if (!homeBankGatewayUrl) {
+-        console.error(
+-          `[FETCH-REUSE DEBUG] 3.2. Gateway URL for Home Bank ${actualHomeBankCode} not found.`
+-        );
+-        return res.status(500).json({
+-          error: `Configuration error for Home Bank Gateway (${actualHomeBankCode}).`,
++        return res.status(e.httpStatus || 500).json({
++          error: e.message, detail: e.detail, stage: e.stage, keyMode: KEY_MODE(), timings: reuseTimings,
+         });
+       }
+-      console.log(
+-        `[FETCH-REUSE DEBUG] 3.1. Home Bank Code: ${actualHomeBankCode}, Gateway URL: ${homeBankGatewayUrl}`
+-      );
+-
+-      // 3. Generate This Bank's (BANK A's) JWT badge for Home Bank Gateway (BANK A's Gateway)
+-      const interBankJwtBadge = jwt.sign(
+-        { address: thisBankSignerAddress },
+-        interBankJwtSecret,
+-        { expiresIn: "5m" }
+-      );
+-      console.log(
+-        `[FETCH-REUSE DEBUG] 4.1. Generated Inter-Bank JWT Badge (payload has address: ${thisBankSignerAddress}).`
+-      );
+-
+-      // 4. Fetch encrypted bundle from Home Bank Gateway
+-      console.log(
+-        `[FETCH-REUSE DEBUG] 5.1. Requesting KYC bundle from Home Bank Gateway: ${homeBankGatewayUrl}/kyc-files/${clientId}`
+-      );
+-      const gatewayResp = await fetch(
+-        `${homeBankGatewayUrl}/kyc-files/${clientId}`,
+-        {
+-          headers: { Authorization: `Bearer ${interBankJwtBadge}` },
+-        }
+-      );
+-
+-      console.log(
+-        `[FETCH-REUSE DEBUG] 5.2. Home Bank Gateway response status: ${gatewayResp.status}`
+-      );
+-      if (!gatewayResp.ok) {
+-        const errorBody = await gatewayResp
+-          .json()
+-          .catch(() => ({ error: gatewayResp.statusText }));
+-        console.error(
+-          "[FETCH-REUSE DEBUG] 5.3. Error from Home Bank Gateway:",
+-          errorBody
+-        );
+-        return res.status(gatewayResp.status).json({
+-          error: "Failed to fetch KYC bundle from Home Bank Gateway.",
+-          detail: errorBody.error || errorBody,
+-        });
+-      }
+-      const encryptedBundleHex = await gatewayResp.text(); // Gateway sends raw text
+-      if (!encryptedBundleHex) {
+-        console.error(
+-          "[FETCH-REUSE DEBUG] 5.4. Home Bank Gateway returned an empty bundle."
+-        );
+-        return res
+-          .status(502)
+-          .json({ error: "Home Bank Gateway returned an empty KYC bundle." });
+-      }
+-      console.log(
+-        `[FETCH-REUSE DEBUG] 5.5. Received full encryptedBundleHex. Length: ${encryptedBundleHex.length}`
+-      );
+-      console.log(
+-        `[FETCH-REUSE DEBUG] 5.5. Full encryptedBundleHex (first 100 chars): ${encryptedBundleHex.substring(
+-          0,
+-          100
+-        )}...`
+-      );
+-
+-      // 5. Decrypt the bundle
+-      let decryptedKtpDataUri, decryptedKycDataUri;
+-      try {
+-        console.log(
+-          `[FETCH-REUSE DEBUG] 6.1. Attempting to decrypt bundle with key (first 6 chars): ${customerDecryptKey.substring(
+-            0,
+-            6
+-          )}...`
+-        );
+-        const decryptedBundleJsonString = aesDecrypt(
+-          encryptedBundleHex,
+-          customerDecryptKey
+-        ); // Using imported decrypt
+-        const bundleContent = JSON.parse(decryptedBundleJsonString);
+-        decryptedKtpDataUri = bundleContent.ktpData;
+-        decryptedKycDataUri = bundleContent.kycData;
+-        if (!decryptedKtpDataUri || !decryptedKycDataUri)
+-          throw new Error("Decrypted bundle missing KTP or KYC data.");
+-        console.log(
+-          `[FETCH-REUSE DEBUG] 6.3. Successfully decrypted bundle for client ${clientId}.`
+-        );
+-      } catch (e) {
+-        console.error(
+-          "[FETCH-REUSE DEBUG] 6.5. Decryption of bundle failed:",
+-          e
+-        );
+-        return res
+-          .status(500)
+-          .json({ error: "Failed to decrypt KYC bundle.", detail: e.message });
+-      }
++      // ===== [ONEKYC-TOBE] akhir =====
+ 
+       // 6. Store decrypted data URIs and generate local profile_id hash
+       const localGeneratedProfileId = ethers.solidityPackedKeccak256(
+@@ -1390,6 +1269,7 @@
+       );
+ 
+       // 7. Compute local hashes for on-chain verification
++      const tHash0 = performance.now(); // [ONEKYC-TOBE]
+       const localHashKtp = ethers.keccak256(
+         ethers.toUtf8Bytes(decryptedKtpDataUri)
+       );
+@@ -1405,6 +1285,7 @@
+       const match =
+         localHashKtp === onChainRecord.hashKtp &&
+         localHashKyc === onChainRecord.hashKyc;
++      reuseTimings.t_hash_ms = +(performance.now() - tHash0).toFixed(3); // [ONEKYC-TOBE]
+       let finalStatusKyc = match ? "verified" : "failed"; // Set to "verified" if matched
+ 
+       console.log(
+@@ -1503,8 +1384,11 @@
+       }
+       // --- ♠️ END ADDED BLOCK ♠️ ---
+ 
++      logReuseStages({ requestId, clientId, ok: match, errorStage: match ? null : "hash_mismatch", timings: reuseTimings, totalMs: performance.now() - startTime }); // [ONEKYC-TOBE]
+       res.json({
+         match,
++        keyMode: KEY_MODE(), // [ONEKYC-TOBE]
++        timings: reuseTimings, // [ONEKYC-TOBE]
+         localHashes: { ktp: localHashKtp, kyc: localHashKyc },
+         onChainHashes: {
+           ktp: onChainRecord.hashKtp,
+diff -ruN '--exclude=node_modules' '--exclude=uploads' '--exclude=.env' work/orig/TA-Bank-A-Portal-BE-main/toChain.js onekyc-kit/tests/.work/repos/TA-Bank-A-Portal-BE-main/toChain.js
+--- TA-Bank-A-Portal-BE-main/toChain.js	2025-06-23 05:49:08.000000000 +0700
++++ TA-Bank-A-Portal-BE-main/toChain.js	2026-12-03 19:04:44.782686000 +0700
+@@ -7,6 +7,9 @@
+ 
+ const KYCArtifact = require(__dirname + "/abi/KycRegistryV3.json");
+ const queryAsync = util.promisify(connection.query).bind(connection);
++// [ONEKYC-TOBE] saklar arsitektur as-is / to-be
++const { KEY_MODE } = require("./utils/keyEnvelope");
++const { storeEnvelopeAndSyncStatus } = require("./utils/homeBankEnvelope");
+ 
+ const {
+   RPC_URL,
+@@ -424,12 +427,23 @@
+     // --- END ADDED ---
+ 
+     // Pass the exact data URIs used for hashing to the sync function
+-    await syncBundleWithCustomerPortal(
+-      client_id,
+-      finalCustomerKtp,
+-      finalCustomerKyc,
+-      process.env.THIS_BANK_IDENTIFIER
+-    );
++    // [ONEKYC-TOBE] as-is: kirim data mentah ke CP | to-be: enkripsi di Home Bank, kirim status saja
++    if (KEY_MODE() === "per_recipient") {
++      await storeEnvelopeAndSyncStatus(
++        client_id,
++        finalCustomerKtp,
++        finalCustomerKyc,
++        onChainResult.version ?? onChainVersionCount + 1,
++        process.env.THIS_BANK_IDENTIFIER
++      );
++    } else {
++      await syncBundleWithCustomerPortal(
++        client_id,
++        finalCustomerKtp,
++        finalCustomerKyc,
++        process.env.THIS_BANK_IDENTIFIER
++      );
++    }
+     console.log(
+       `[Bank A - sendToChain] Successfully executed CP bundle sync for client ${client_id} after on-chain update.`
+     );
+diff -ruN '--exclude=node_modules' '--exclude=uploads' '--exclude=.env' work/orig/TA-Bank-A-Portal-BE-main/utils/homeBankEnvelope.js onekyc-kit/tests/.work/repos/TA-Bank-A-Portal-BE-main/utils/homeBankEnvelope.js
+--- TA-Bank-A-Portal-BE-main/utils/homeBankEnvelope.js	1970-01-01 07:00:00.000000000 +0700
++++ TA-Bank-A-Portal-BE-main/utils/homeBankEnvelope.js	2026-12-03 18:54:02.873279854 +0700
+@@ -0,0 +1,54 @@
++// utils/homeBankEnvelope.js
++// -----------------------------------------------------------------------------
++// [ONEKYC-TOBE] Pengganti syncBundleWithCustomerPortal() pada KEY_MODE=per_recipient.
++//
++// As-is : Home Bank mengirim DATA MENTAH ke Customer Portal, Customer Portal
++//         membuat kunci + bundle, lalu Home Bank menyimpan bundle kiriman CP.
++// To-be : Home Bank mengenkripsi sendiri (DEK baru per versi), membungkus DEK
++//         dengan KEK, menyimpan amplop di DB-nya, lalu hanya mengirim STATUS
++//         ke Customer Portal (tanpa data mentah dan tanpa kunci).
++// -----------------------------------------------------------------------------
++const fetch = require("node-fetch");
++const connection = require("../dbConnection");
++const { encryptBundle, wrapWithKek } = require("./keyEnvelope");
++
++function q(sql, params) {
++  return new Promise((ok, nok) => connection.query(sql, params, (e, r) => (e ? nok(e) : ok(r))));
++}
++
++async function storeEnvelopeAndSyncStatus(userId, ktpDataUri, kycDataUri, version, bankIdentifier) {
++  // 1. Enkripsi bundle di Home Bank
++  const bundleJson = JSON.stringify({ ktpData: ktpDataUri, kycData: kycDataUri });
++  const { dek, ciphertextHex, ivHex, authTagHex } = encryptBundle(bundleJson);
++  const wrappedDek = wrapWithKek(dek);
++  dek.fill(0);
++
++  // 2. Simpan amplop di Permissioned DB Home Bank
++  await q(
++    `INSERT INTO user_profiles
++       (user_id, encrypted_bundle, iv, auth_tag, wrapped_dek, key_wrap_alg, version, is_home_bank, updated_at)
++     VALUES (?, ?, ?, ?, ?, 'KEK-AES-GCM', ?, 1, NOW())
++     ON DUPLICATE KEY UPDATE
++       encrypted_bundle = VALUES(encrypted_bundle), iv = VALUES(iv), auth_tag = VALUES(auth_tag),
++       wrapped_dek = VALUES(wrapped_dek), key_wrap_alg = VALUES(key_wrap_alg),
++       version = VALUES(version), is_home_bank = 1, updated_at = NOW()`,
++    [userId, ciphertextHex, ivHex, authTagHex, wrappedDek, version]
++  );
++
++  // 3. Kirim status saja ke Customer Portal
++  const url = `${process.env.CUSTOMER_PORTAL_INTERNAL_API_URL}/sync-kyc-status`;
++  const resp = await fetch(url, {
++    method: "POST",
++    headers: {
++      "Content-Type": "application/json",
++      "X-API-Key": process.env.CUSTOMER_PORTAL_API_KEY_FOR_THIS_BANK,
++    },
++    body: JSON.stringify({ userId: Number(userId), kycStatus: "success", kycVersion: version, bankCode: bankIdentifier }),
++  });
++  if (!resp.ok) {
++    throw new Error(`Customer Portal status sync failed: ${resp.status} - ${await resp.text()}`);
++  }
++  return { success: true };
++}
++
++module.exports = { storeEnvelopeAndSyncStatus };
+diff -ruN '--exclude=node_modules' '--exclude=uploads' '--exclude=.env' work/orig/TA-Bank-A-Portal-BE-main/utils/keyEnvelope.js onekyc-kit/tests/.work/repos/TA-Bank-A-Portal-BE-main/utils/keyEnvelope.js
+--- TA-Bank-A-Portal-BE-main/utils/keyEnvelope.js	1970-01-01 07:00:00.000000000 +0700
++++ TA-Bank-A-Portal-BE-main/utils/keyEnvelope.js	2026-12-03 18:53:11.105278003 +0700
+@@ -0,0 +1,137 @@
++// utils/keyEnvelope.js
++// -----------------------------------------------------------------------------
++// [ONEKYC-TOBE] Modul kriptografi mode KEY_MODE=per_recipient (Alternatif 1).
++//
++//   DEK  : kunci acak 256-bit per versi KYC, mengenkripsi bundle (AES-256-GCM)
++//   KEK  : kunci master Home Bank (BUNDLE_KEK_HEX), membungkus DEK saat disimpan
++//   RSA  : kunci publik bank penerima (RSA-OAEP, SHA-256) membungkus DEK saat
++//          dikirim lewat Gateway. Hanya bank penerima yang bisa membukanya.
++//
++// KEY_MODE=central (default) tidak memakai modul ini sama sekali sehingga
++// perilaku as-is tetap persis seperti kode asli.
++// -----------------------------------------------------------------------------
++const crypto = require("crypto");
++const fs = require("fs");
++const path = require("path");
++
++const MODES = ["central", "per_recipient"];
++
++function KEY_MODE() {
++  const m = (process.env.KEY_MODE || "central").trim().toLowerCase();
++  if (!MODES.includes(m)) {
++    throw new Error(`KEY_MODE tidak dikenal: "${m}". Gunakan central | per_recipient.`);
++  }
++  return m;
++}
++
++// ---------- AES-256-GCM untuk bundle ----------
++function encryptBundle(plaintext) {
++  const dek = crypto.randomBytes(32);
++  const iv = crypto.randomBytes(12);
++  const cipher = crypto.createCipheriv("aes-256-gcm", dek, iv);
++  const ct = Buffer.concat([cipher.update(plaintext, "utf8"), cipher.final()]);
++  return {
++    dek,
++    ciphertextHex: ct.toString("hex"),
++    ivHex: iv.toString("hex"),
++    authTagHex: cipher.getAuthTag().toString("hex"),
++  };
++}
++
++function decryptBundle({ ciphertextHex, ivHex, authTagHex }, dek) {
++  const decipher = crypto.createDecipheriv("aes-256-gcm", dek, Buffer.from(ivHex, "hex"));
++  decipher.setAuthTag(Buffer.from(authTagHex, "hex"));
++  // final() melempar error bila ciphertext/tag diubah (NFR-09)
++  return Buffer.concat([
++    decipher.update(Buffer.from(ciphertextHex, "hex")),
++    decipher.final(),
++  ]).toString("utf8");
++}
++
++// ---------- KEK: bungkus DEK untuk penyimpanan di Home Bank ----------
++function getKek() {
++  const hex = process.env.BUNDLE_KEK_HEX;
++  if (!hex || Buffer.from(hex, "hex").length !== 32) {
++    throw new Error("BUNDLE_KEK_HEX wajib diisi 64 karakter hex (32 byte).");
++  }
++  return Buffer.from(hex, "hex");
++}
++
++// format: ivHex:tagHex:ctHex
++function wrapWithKek(dek) {
++  const iv = crypto.randomBytes(12);
++  const c = crypto.createCipheriv("aes-256-gcm", getKek(), iv);
++  const ct = Buffer.concat([c.update(dek), c.final()]);
++  return `${iv.toString("hex")}:${c.getAuthTag().toString("hex")}:${ct.toString("hex")}`;
++}
++
++function unwrapWithKek(wrapped) {
++  const [ivHex, tagHex, ctHex] = String(wrapped).split(":");
++  const d = crypto.createDecipheriv("aes-256-gcm", getKek(), Buffer.from(ivHex, "hex"));
++  d.setAuthTag(Buffer.from(tagHex, "hex"));
++  return Buffer.concat([d.update(Buffer.from(ctHex, "hex")), d.final()]);
++}
++
++// ---------- RSA-OAEP: bungkus DEK untuk bank penerima ----------
++const OAEP = { padding: crypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: "sha256" };
++
++function wrapForBank(dek, publicKey) {
++  return crypto.publicEncrypt({ key: publicKey, ...OAEP }, dek).toString("base64");
++}
++
++let _ownPrivateKey = null;
++function getOwnPrivateKey() {
++  if (_ownPrivateKey) return _ownPrivateKey;
++  const p = process.env.BANK_ENC_PRIVATE_KEY_PATH;
++  if (!p) throw new Error("BANK_ENC_PRIVATE_KEY_PATH belum diisi.");
++  const abs = path.isAbsolute(p) ? p : path.resolve(__dirname, "..", p);
++  _ownPrivateKey = crypto.createPrivateKey(fs.readFileSync(abs));
++  return _ownPrivateKey;
++}
++
++function unwrapWithOwnKey(wrappedB64) {
++  return crypto.privateDecrypt({ key: getOwnPrivateKey(), ...OAEP }, Buffer.from(wrappedB64, "base64"));
++}
++
++// ---------- Registri kunci publik bank ----------
++// BANK_KEY_SOURCE=onchain : baca dari kontrak BankKeyRegistry (default)
++// BANK_KEY_SOURCE=file    : baca dari berkas JSON { "0xalamat": "-----BEGIN PUBLIC KEY-----..." }
++const REGISTRY_ABI = [
++  "function getBankEncPubKey(address bank) view returns (bytes)",
++];
++let _registry = null;
++
++async function getBankPublicKey(address, provider) {
++  const source = (process.env.BANK_KEY_SOURCE || "onchain").toLowerCase();
++  const addr = String(address).toLowerCase();
++  if (source === "file") {
++    const file = process.env.BANK_PUBKEYS_FILE;
++    if (!file) throw new Error("BANK_PUBKEYS_FILE belum diisi.");
++    const abs = path.isAbsolute(file) ? file : path.resolve(__dirname, "..", file);
++    const map = JSON.parse(fs.readFileSync(abs, "utf8"));
++    const entry = Object.entries(map).find(([k]) => k.toLowerCase() === addr);
++    if (!entry) return null;
++    return crypto.createPublicKey(entry[1]);
++  }
++  const { ethers } = require("ethers");
++  if (!_registry) {
++    const regAddr = process.env.BANK_KEY_REGISTRY_ADDRESS;
++    if (!regAddr) throw new Error("BANK_KEY_REGISTRY_ADDRESS belum diisi.");
++    const prov = provider || new ethers.JsonRpcProvider(process.env.RPC_URL);
++    _registry = new ethers.Contract(regAddr, REGISTRY_ABI, prov);
++  }
++  const der = await _registry.getBankEncPubKey(address);
++  if (!der || der === "0x") return null;
++  return crypto.createPublicKey({ key: Buffer.from(ethers.getBytes(der)), format: "der", type: "spki" });
++}
++
++module.exports = {
++  KEY_MODE,
++  encryptBundle,
++  decryptBundle,
++  wrapWithKek,
++  unwrapWithKek,
++  wrapForBank,
++  unwrapWithOwnKey,
++  getBankPublicKey,
++};
+diff -ruN '--exclude=node_modules' '--exclude=uploads' '--exclude=.env' work/orig/TA-Bank-A-Portal-BE-main/utils/reuseFetch.js onekyc-kit/tests/.work/repos/TA-Bank-A-Portal-BE-main/utils/reuseFetch.js
+--- TA-Bank-A-Portal-BE-main/utils/reuseFetch.js	1970-01-01 07:00:00.000000000 +0700
++++ TA-Bank-A-Portal-BE-main/utils/reuseFetch.js	2026-12-03 18:57:06.449286419 +0700
+@@ -0,0 +1,182 @@
++// utils/reuseFetch.js
++// -----------------------------------------------------------------------------
++// [ONEKYC-TOBE] Langkah "ambil kunci + ambil bundle + dekripsi" pada rute
++// POST /kyc-requests/:id/fetch-and-verify-reuse, untuk kedua mode.
++//
++//   central (as-is)      : minta decrypt_key ke Customer Portal, ambil bundle
++//                          (teks hex) dari Gateway Home Bank, AES-256-CBC.
++//                          Logika dan status HTTP sama dengan kode asli.
++//   per_recipient (to-be): ambil amplop JSON dari Gateway Home Bank, buka DEK
++//                          dengan kunci privat bank ini, AES-256-GCM.
++//
++// Setiap tahap diberi stempel waktu (KF-EV-01) di objek `timings`.
++// -----------------------------------------------------------------------------
++const { performance } = require("perf_hooks");
++const jwt = require("jsonwebtoken");
++const fetch = require("node-fetch");
++const connection = require("../dbConnection");
++const { aesDecrypt } = require("./cryptoUtils");
++const { KEY_MODE, decryptBundle, unwrapWithOwnKey } = require("./keyEnvelope");
++
++class StageError extends Error {
++  constructor(stage, message, httpStatus = 500, detail) {
++    super(message);
++    this.stage = stage;
++    this.httpStatus = httpStatus;
++    this.detail = detail;
++  }
++}
++
++async function timed(timings, key, fn) {
++  const t0 = performance.now();
++  try {
++    return await fn();
++  } finally {
++    timings[key] = +(performance.now() - t0).toFixed(3);
++  }
++}
++
++function makeBadge(requesterAddress) {
++  return jwt.sign(
++    { address: requesterAddress },
++    process.env.GATEWAY_JWT_SECRET_FOR_INTERBANK_AUTH,
++    { expiresIn: "5m" }
++  );
++}
++
++async function fetchFromGateway(gatewayUrl, clientId, requesterAddress) {
++  let resp;
++  try {
++    resp = await fetch(`${gatewayUrl}/kyc-files/${clientId}`, {
++      headers: { Authorization: `Bearer ${makeBadge(requesterAddress)}` },
++    });
++  } catch (e) {
++    // Gateway Home Bank tidak dapat dihubungi (skenario availability)
++    throw new StageError("fetch", "Home Bank Gateway unreachable.", 502, e.code || e.message);
++  }
++  if (!resp.ok) {
++    const body = await resp.json().catch(() => ({ error: resp.statusText }));
++    throw new StageError(
++      "fetch",
++      "Failed to fetch KYC bundle from Home Bank Gateway.",
++      resp.status,
++      body.error || body
++    );
++  }
++  return resp;
++}
++
++// ---------- as-is ----------
++async function acquireCentral({ clientId, gatewayUrl, requesterAddress, timings }) {
++  const apiKey = process.env.CUSTOMER_PORTAL_API_KEY_FOR_THIS_BANK;
++  const cpUrl = process.env.CUSTOMER_PORTAL_INTERNAL_API_URL;
++
++  const decryptKey = await timed(timings, "t_key_ms", async () => {
++    let cpResponse;
++    try {
++      cpResponse = await fetch(`${cpUrl}/request-decryption-key`, {
++        method: "POST",
++        headers: { "Content-Type": "application/json", "X-API-Key": apiKey },
++        body: JSON.stringify({ userId: Number(clientId) }),
++      });
++    } catch (e) {
++      throw new StageError("key", "Could not obtain necessary decryption key.", 500, e.message);
++    }
++    const keyData = await cpResponse.json().catch(() => ({}));
++    if (!cpResponse.ok) {
++      throw new StageError("key", "Failed to obtain decryption key from Customer Portal.", 502, keyData.error);
++    }
++    if (!keyData.decryptKey) {
++      throw new StageError("key", "Could not obtain necessary decryption key.", 500,
++        "Customer Portal did not return a valid decryption key.");
++    }
++    return keyData.decryptKey;
++  });
++
++  const bundleHex = await timed(timings, "t_fetch_ms", async () => {
++    const resp = await fetchFromGateway(gatewayUrl, clientId, requesterAddress);
++    const text = await resp.text();
++    if (!text) throw new StageError("fetch", "Home Bank Gateway returned an empty KYC bundle.", 502);
++    return text;
++  });
++
++  return timed(timings, "t_decrypt_ms", async () => {
++    try {
++      return JSON.parse(aesDecrypt(bundleHex, decryptKey));
++    } catch (e) {
++      throw new StageError("decrypt", "Failed to decrypt KYC bundle.", 500, e.message);
++    }
++  });
++}
++
++// ---------- to-be ----------
++async function acquirePerRecipient({ clientId, gatewayUrl, requesterAddress, timings }) {
++  const env = await timed(timings, "t_fetch_ms", async () => {
++    const resp = await fetchFromGateway(gatewayUrl, clientId, requesterAddress);
++    const body = await resp.json().catch(() => null);
++    if (!body || !body.encryptedBundle || !body.wrappedDek) {
++      throw new StageError("fetch", "Home Bank Gateway returned an invalid KYC envelope.", 502);
++    }
++    return body;
++  });
++
++  const dek = await timed(timings, "t_unwrap_ms", async () => {
++    try {
++      return unwrapWithOwnKey(env.wrappedDek);
++    } catch (e) {
++      throw new StageError("unwrap", "Failed to unwrap DEK with this bank's private key.", 500, e.message);
++    }
++  });
++
++  return timed(timings, "t_decrypt_ms", async () => {
++    try {
++      return JSON.parse(
++        decryptBundle(
++          { ciphertextHex: env.encryptedBundle, ivHex: env.iv, authTagHex: env.authTag },
++          dek
++        )
++      );
++    } catch (e) {
++      // termasuk kegagalan auth tag GCM (ciphertext diubah)
++      throw new StageError("decrypt", "Failed to decrypt KYC bundle (auth tag invalid or data corrupted).", 500, e.message);
++    }
++  });
++}
++
++/**
++ * @returns {Promise<{ktpData:string, kycData:string}>}
++ */
++async function acquireAndDecryptBundle({ clientId, homeBankCode, requesterAddress, gatewayUrlFor, timings }) {
++  const gatewayUrl = gatewayUrlFor(homeBankCode);
++  if (!gatewayUrl) {
++    throw new StageError("config", `Configuration error for Home Bank Gateway (${homeBankCode}).`, 500);
++  }
++  const args = { clientId, gatewayUrl, requesterAddress, timings };
++  const bundle = KEY_MODE() === "per_recipient" ? await acquirePerRecipient(args) : await acquireCentral(args);
++  if (!bundle || !bundle.ktpData || !bundle.kycData) {
++    throw new StageError("decrypt", "Failed to decrypt KYC bundle.", 500, "Decrypted bundle missing KTP or KYC data.");
++  }
++  return bundle;
++}
++
++// Pencatatan ke reuse_stage_log dilakukan tanpa menunggu (fire-and-forget)
++// agar tidak menambah latensi respons. Bila tabel belum ada, hanya diberi peringatan.
++function logReuseStages({ requestId, clientId, ok, errorStage = null, timings = {}, totalMs }) {
++  const row = [
++    requestId, clientId, KEY_MODE(), ok ? 1 : 0, errorStage,
++    timings.t_key_ms ?? null, timings.t_fetch_ms ?? null, timings.t_unwrap_ms ?? null,
++    timings.t_decrypt_ms ?? null, timings.t_hash_ms ?? null, +totalMs.toFixed(3),
++  ];
++  connection.query(
++    `INSERT INTO reuse_stage_log
++       (request_id, client_id, key_mode, ok, error_stage,
++        t_key_ms, t_fetch_ms, t_unwrap_ms, t_decrypt_ms, t_hash_ms, t_total_ms)
++     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
++    row,
++    (err) => {
++      if (err) console.warn("[ONEKYC-TOBE] reuse_stage_log tidak tertulis:", err.code || err.message);
++    }
++  );
++}
++
++module.exports = { acquireAndDecryptBundle, logReuseStages, StageError };

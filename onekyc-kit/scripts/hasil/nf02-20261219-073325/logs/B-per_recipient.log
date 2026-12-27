@@ -1,0 +1,57 @@
+
+===== 2026-12-19 07:33:47.503 start Bank B KEY_MODE=per_recipient =====
+[ONEKYC-TOBE] KEY_MODE = per_recipient
+[ETH Setup BANK B] Connected to contract 0x5FbDB2315678afecb367f032d93F642f64180aa3 with signer 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+🚀 BANK B backend running on http://localhost:5000
+✅ Connected to MySQL bankb_portal
+[PAY on BANK_B] Request for endpoint /kyc-requests/123543/pay
+[PAY on BANK_B] Parsed Request ID: 123543 (Type: number)
+[PAY on BANK_B] Received req.body: {}
+[PAY on BANK_B] Initial paymentAmountInWei from req.body.amount: undefined
+[PAY on BANK_B] Executing SQL: SELECT request_id, client_id, status_request, home_bank_code FROM user_kyc_request WHERE request_id = ? with parameter: [123543] (Type: number)
+[PAY on BANK_B] SQL Query successful for request_id 123543. Row found: RowDataPacket {
+  request_id: 123543,
+  client_id: 1017,
+  status_request: 'reuse_kyc',
+  home_bank_code: 'BANK_A'
+}
+[PAY on BANK_B] Request found for ID: 123543. Client ID: 1017, Status Request: reuse_kyc, Home Bank Code (from DB): BANK_A
+[PAY on BANK_B] Handling 'reuse_kyc' for client 1017, request 123543. Home bank (on-chain target) for this KYC data is: BANK_A.
+[PAY on BANK_B] Client 1017 - On-chain totalBill: 1000000000000000000, k_existing participants: 0
+[PAY on BANK_B] Calculated payment for 'reuse_kyc' (client 1017, request 123543): 1000000000000000000 wei. (totalBill: 1000000000000000000, k_existing: 0, newTotalParticipants: 1)
+[PAY on BANK_B] Proceeding with on-chain payment for request 123543, client 1017. Amount: 1000000000000000000 wei. Using signer: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[PAY on BANK_B] Payment transaction sent for request 123543. Tx hash: 0x2aad7125a61a55512c07618591ad15086f8d5730ac7bf3690e452bee929da552. Waiting for receipt...
+[PAY on BANK_B] Payment transaction MINED for request 123543. Execution Time: 4.178 seconds.
+[PAY on BANK_B] Payment transaction mined for request 123543. Block: 39, Status: Success
+[DB Logger] Attempting to log tx 0x2aad7125a61a55512c07618591ad15086f8d5730ac7bf3690e452bee929da552 for request 123543.
+[DB Logger] Successfully logged tx 0x2aad7125a61a55512c07618591ad15086f8d5730ac7bf3690e452bee929da552. DB write took: 3ms.
+[PAY on BANK_B] DB status updated to 'paid' for request 123543. Affected rows: 1
+[PAY on BANK_B] Payment process completed successfully for request 123543.
+[FETCH-REUSE DEBUG] Request ID: 123544 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1017, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 123544.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xadd3a6a5fb0f168a5890b21e3f885aa0a98ad724e3bea94ca1a49c424c85be87, KYC=0x2964d7de4494e3dc57bc9cc5c56756959170aacde3eaeca3d8c5096db7063cfe
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xadd3a6a5fb0f168a5890b21e3f885aa0a98ad724e3bea94ca1a49c424c85be87, KYC=0x2964d7de4494e3dc57bc9cc5c56756959170aacde3eaeca3d8c5096db7063cfe
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 123544.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 123544 set to verified.
+[PERF] /fetch-and-verify-reuse for request 123544 took 225.98 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 123545 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1018, actualHomeBankCode=BANK_A
+[ONEKYC-TOBE] Re-use gagal pada tahap fetch: Failed to fetch KYC bundle from Home Bank Gateway. Access Denied: requesting bank is not a paying participant for this client (on-chain).
+[FETCH-REUSE DEBUG] Request ID: 123546 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1017, actualHomeBankCode=BANK_A
+[ONEKYC-TOBE] Re-use gagal pada tahap decrypt: Failed to decrypt KYC bundle (auth tag invalid or data corrupted). Unsupported state or unable to authenticate data
+[FETCH-REUSE DEBUG] Request ID: 123547 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1017, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 123547.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xadd3a6a5fb0f168a5890b21e3f885aa0a98ad724e3bea94ca1a49c424c85be87, KYC=0x2964d7de4494e3dc57bc9cc5c56756959170aacde3eaeca3d8c5096db7063cfe
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xadd3a6a5fb0f168a5890b21e3f885aa0a98ad724e3bea94ca1a49c424c85be87, KYC=0x2964d7de4494e3dc57bc9cc5c56756959170aacde3eaeca3d8c5096db7063cfe
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 123547.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 123547 set to verified.
+[PERF] /fetch-and-verify-reuse for request 123547 took 152.38 ms. Match: true

@@ -1,0 +1,42 @@
+
+===== 2026-12-19 07:33:47.038 start Bank A KEY_MODE=per_recipient =====
+[ONEKYC-TOBE] KEY_MODE = per_recipient
+[ETH Setup BANK A] Connected to contract 0x5FbDB2315678afecb367f032d93F642f64180aa3 with signer 0x3c25db928B913d8d32569a76dc3A980E8C4b8670
+🚀 BANK A backend running on http://localhost:4000
+✅ Connected to MySQL banka_portal
+[Bank A - sendToChain] Processing request_id: 20, client_id: 1017, status_request: 'new'
+[Bank A - sendToChain] Data for Hashing/Bundling - ClientID 1017:
+  finalCustomerKtp (len 51222, prefix 70): data:image/png;base64,hZzYBYR+OscCi6b9Z3+rKQ66McQeen0qS6w+0QAiGfxdsF2C...
+  finalCustomerKyc (len 102428, prefix 70): data:application/pdf;base64,faVGDR4bKe2GA0gviV79qQ+SODJtdm3OYbvGSrB4mb...
+[Bank A - sendToChain] For client 1017: HashKTP to be sent: 0xadd3a6a5fb0f168a5890b21e3f885aa0a98ad724e3bea94ca1a49c424c85be87, HashKYC to be sent: 0x2964d7de4494e3dc57bc9cc5c56756959170aacde3eaeca3d8c5096db7063cfe
+[Bank A - sendToChain] Client 1017: DB status_request 'new', On-chain version count: 0.
+[Bank A - sendToChain] Determined ETH amount for request 20: 1.0 ETH.
+[Bank A - toChain - callAddKycVersion] For clientId 1017: ETH: 1.0, On-chain status: 'verified', HashKTP: 0xadd3a6a5fb0f168a5890b21e3f885aa0a98ad724e3bea94ca1a49c424c85be87, HashKYC: 0x2964d7de4494e3dc57bc9cc5c56756959170aacde3eaeca3d8c5096db7063cfe
+[Bank A - toChain - callAddKycVersion] Tx sent for clientId 1017, hash: 0x635c6500382c3caaad65d86cef600c52922018accab5e9c19474d075b25ee0b1. Waiting for mining...
+[Bank A - toChain - callAddKycVersion] Tx MINED for clientId 1017. Execution Time: 4.185 seconds.
+[GAS] Could not calculate gas fee from receipt.
+[Bank A - toChain - callAddKycVersion] Tx mined receipt status: Success
+[Bank A - sendToChain] On-chain call for request 20 completed in 4.185 seconds.
+[DB Logger] Attempting to log tx 0x635c6500382c3caaad65d86cef600c52922018accab5e9c19474d075b25ee0b1 for request 20.
+[DB Logger] Successfully logged tx 0x635c6500382c3caaad65d86cef600c52922018accab5e9c19474d075b25ee0b1. DB write took: 3ms.
+[Bank A - sendToChain] Successfully executed CP bundle sync for client 1017 after on-chain update.
+[Bank A - toChain - updateRequestStatus] Request 20 status updated to success
+[Bank A - sendToChain] Successfully processed KYC for request 20 (client 1017) on-chain and synced with CP. Tx: 0x635c6500382c3caaad65d86cef600c52922018accab5e9c19474d075b25ee0b1, Version: 1
+[Bank A - sendToChain] Processing request_id: 21, client_id: 1018, status_request: 'new'
+[Bank A - sendToChain] Data for Hashing/Bundling - ClientID 1018:
+  finalCustomerKtp (len 51222, prefix 70): data:image/png;base64,47AyY+Z+0LWl6Jr335AvFnxrvM4s7biUL/3wvx5SDuGFDYnQ...
+  finalCustomerKyc (len 102428, prefix 70): data:application/pdf;base64,4UuZUApHxyH2I9MT822NugwyPVaQBQ5EJu/Op56biZ...
+[Bank A - sendToChain] For client 1018: HashKTP to be sent: 0xd0432739a97441a607bec22459777c94e1c8830feb362ded466b3d56e029724b, HashKYC to be sent: 0x8e0b8a537e13b4a78684a2320dc07a87c526cddfdee82ac3c44a82ae8829b4d1
+[Bank A - sendToChain] Client 1018: DB status_request 'new', On-chain version count: 0.
+[Bank A - sendToChain] Determined ETH amount for request 21: 1.0 ETH.
+[Bank A - toChain - callAddKycVersion] For clientId 1018: ETH: 1.0, On-chain status: 'verified', HashKTP: 0xd0432739a97441a607bec22459777c94e1c8830feb362ded466b3d56e029724b, HashKYC: 0x8e0b8a537e13b4a78684a2320dc07a87c526cddfdee82ac3c44a82ae8829b4d1
+[Bank A - toChain - callAddKycVersion] Tx sent for clientId 1018, hash: 0xd718132cbff60946551c87bba66cc5284c066c511a39cb56e5f6e568a62ac886. Waiting for mining...
+[Bank A - toChain - callAddKycVersion] Tx MINED for clientId 1018. Execution Time: 4.174 seconds.
+[GAS] Could not calculate gas fee from receipt.
+[Bank A - toChain - callAddKycVersion] Tx mined receipt status: Success
+[Bank A - sendToChain] On-chain call for request 21 completed in 4.174 seconds.
+[DB Logger] Attempting to log tx 0xd718132cbff60946551c87bba66cc5284c066c511a39cb56e5f6e568a62ac886 for request 21.
+[DB Logger] Successfully logged tx 0xd718132cbff60946551c87bba66cc5284c066c511a39cb56e5f6e568a62ac886. DB write took: 2ms.
+[Bank A - sendToChain] Successfully executed CP bundle sync for client 1018 after on-chain update.
+[Bank A - toChain - updateRequestStatus] Request 21 status updated to success
+[Bank A - sendToChain] Successfully processed KYC for request 21 (client 1018) on-chain and synced with CP. Tx: 0xd718132cbff60946551c87bba66cc5284c066c511a39cb56e5f6e568a62ac886, Version: 1

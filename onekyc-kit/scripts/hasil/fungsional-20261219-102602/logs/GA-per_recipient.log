@@ -1,0 +1,44 @@
+
+===== 2026-12-19 10:26:23.806 start Gateway Bank A KEY_MODE=per_recipient =====
+[BANK A Gateway Config] Loading .env from: E:\Stuff\Tugas\Tugas Akhir\onekyc-kit-asis-tobe-rev\TA-Bank-A-Portal-BE-main\.env
+[BANK A Gateway Config] MY_BANK_ETHEREUM_ADDRESS from env: 0x3c25db928B913d8d32569a76dc3A980E8C4b8670
+[ONEKYC-TOBE] Gateway KEY_MODE = per_recipient
+Bank A Gateway listening on http://localhost:4100
+✅ Connected to MySQL banka_portal
+✅ [Bank A - Gateway] Successfully connected to MySQL database pool.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjUwODAxLCJleHAiOjE3OTc2NTExMDF9.RCKw0FOSnbyVm3tPQNl2hF2D4WmAtksX5BO0S7TeNmM
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjUwODAxLCJleHAiOjE3OTc2NTExMDF9.RCKw0FOSnbyVm3tPQNl2hF2D4WmAtksX5BO0S7TeNmM
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797650801,
+  exp: 1797651101
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1024 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1024, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1024.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1024 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFhZTkwMDBlOGI4ZTcwZTBlNjI5NjVlNTUyZTVkNzUxOWVhMzc4IiwiaWF0IjoxNzk3NjUwODAxLCJleHAiOjE3OTc2NTExMDF9.mW08y62vQDrvIalNKKlZ2YvuEKIqoERjiMy-Tk2fPfk
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFhZTkwMDBlOGI4ZTcwZTBlNjI5NjVlNTUyZTVkNzUxOWVhMzc4IiwiaWF0IjoxNzk3NjUwODAxLCJleHAiOjE3OTc2NTExMDF9.mW08y62vQDrvIalNKKlZ2YvuEKIqoERjiMy-Tk2fPfk
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251ae9000e8b8e70e0e62965e552e5d7519ea378',
+  iat: 1797650801,
+  exp: 1797651101
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1025 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1025, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1025.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1025 from own DB.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFhZTkwMDBlOGI4ZTcwZTBlNjI5NjVlNTUyZTVkNzUxOWVhMzc4IiwiaWF0IjoxNzk3NjUwODAxLCJleHAiOjE3OTc2NTExMDF9.mW08y62vQDrvIalNKKlZ2YvuEKIqoERjiMy-Tk2fPfk
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFhZTkwMDBlOGI4ZTcwZTBlNjI5NjVlNTUyZTVkNzUxOWVhMzc4IiwiaWF0IjoxNzk3NjUwODAxLCJleHAiOjE3OTc2NTExMDF9.mW08y62vQDrvIalNKKlZ2YvuEKIqoERjiMy-Tk2fPfk
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251ae9000e8b8e70e0e62965e552e5d7519ea378',
+  iat: 1797650801,
+  exp: 1797651101
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1024 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1024, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1024.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1024 from own DB.

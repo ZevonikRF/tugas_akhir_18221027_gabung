@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "started_at": "2026-12-19 01:44:06.676",
+    "node": "v22.20.0",
+    "platform": "win32 x64",
+    "argv": "--rounds 1 --rates 5 --duration 20s --warmup 5s --out hasil\\coba-nf03",
+    "kind": "NF03",
+    "k6": "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+    "rpc": "http://127.0.0.1:8546",
+    "root": "E:\\Stuff\\Tugas\\Tugas Akhir\\onekyc-kit-asis-tobe-rev",
+    "modes": [
+      "central",
+      "per_recipient"
+    ],
+    "rates": [
+      5
+    ],
+    "duration_s": 20,
+    "rounds": 1,
+    "warmup_s": 5,
+    "access_log": "ON",
+    "capacity": false,
+    "cap_rates": [
+      5,
+      10,
+      20,
+      30,
+      40,
+      60,
+      80,
+      100
+    ],
+    "cap_duration_s": 60,
+    "cap_rules": {
+      "min_success": 0.99,
+      "min_achieved_ratio": 0.95,
+      "max_dropped": 0.05
+    },
+    "finished_at": "2026-12-18T18:46:12.805Z"
+  },
+  "criteria": {
+    "max_throughput_drop": 0.1,
+    "max_p95_increase": 0.2,
+    "bootstrap_B": 2000
+  },
+  "comparison": [
+    {
+      "rate": 5,
+      "asis_rounds": 1,
+      "asis_success_rate": 1,
+      "asis_goodput_mean": 5.05,
+      "asis_goodput_sd": null,
+      "asis_n_lat": 101,
+      "asis_p50_ms": 132,
+      "asis_p95_ms": 196,
+      "asis_p95_per_round": "196",
+      "tobe_rounds": 1,
+      "tobe_success_rate": 1,
+      "tobe_goodput_mean": 5.05,
+      "tobe_goodput_sd": null,
+      "tobe_n_lat": 101,
+      "tobe_p50_ms": 140,
+      "tobe_p95_ms": 175,
+      "tobe_p95_per_round": "175",
+      "throughput_drop": 0,
+      "p95_increase": -0.1071428571428571,
+      "p95_ratio_ci_lo": 0.7130801687763713,
+      "p95_ratio_ci_hi": 1.1772151898734178,
+      "mw_U": 3280,
+      "mw_z": 4.38251793094762,
+      "mw_p": 0.000011731551318207604,
+      "effect_r": 0.3083528855951225,
+      "cliffs_delta": 0.3569257915890598,
+      "effect_label": "sedang",
+      "hl_shift_ms": 10,
+      "pass_throughput": true,
+      "pass_p95_point": true,
+      "pass_p95_ci": true,
+      "pass": true
+    }
+  ],
+  "per_run": [
+    {
+      "round": 1,
+      "mode": "central",
+      "label": "as-is",
+      "rate": 5,
+      "duration_s": 20,
+      "requests": 101,
+      "ok": 101,
+      "failed": 0,
+      "dropped": 0,
+      "success_rate": 1,
+      "achieved_rps": 5.05,
+      "achieved_ratio": 1.01,
+      "p50_ms": 132,
+      "p95_ms": 196,
+      "p99_ms": 294,
+      "server_rows": 101
+    },
+    {
+      "round": 1,
+      "mode": "per_recipient",
+      "label": "to-be",
+      "rate": 5,
+      "duration_s": 20,
+      "requests": 101,
+      "ok": 101,
+      "failed": 0,
+      "dropped": 0,
+      "success_rate": 1,
+      "achieved_rps": 5.05,
+      "achieved_ratio": 1.01,
+      "p50_ms": 140,
+      "p95_ms": 175,
+      "p99_ms": 202,
+      "server_rows": 101
+    }
+  ],
+  "stages": [
+    {
+      "mode": "central",
+      "label": "as-is",
+      "rate": 5,
+      "n": 101,
+      "t_key_ms_p50": 21.724,
+      "t_key_ms_p95": 29.275,
+      "t_fetch_ms_p50": 32.602,
+      "t_fetch_ms_p95": 44.719,
+      "t_unwrap_ms_p50": null,
+      "t_unwrap_ms_p95": null,
+      "t_decrypt_ms_p50": 0.655,
+      "t_decrypt_ms_p95": 0.79,
+      "t_hash_ms_p50": 25.369,
+      "t_hash_ms_p95": 33.986,
+      "t_total_ms_p50": 131.052,
+      "t_total_ms_p95": 195.752
+    },
+    {
+      "mode": "per_recipient",
+      "label": "to-be",
+      "rate": 5,
+      "n": 101,
+      "t_key_ms_p50": null,
+      "t_key_ms_p95": null,
+      "t_fetch_ms_p50": 71.742,
+      "t_fetch_ms_p95": 78.769,
+      "t_unwrap_ms_p50": 1.556,
+      "t_unwrap_ms_p95": 1.739,
+      "t_decrypt_ms_p50": 0.677,
+      "t_decrypt_ms_p95": 0.816,
+      "t_hash_ms_p50": 24.603,
+      "t_hash_ms_p95": 36.876,
+      "t_total_ms_p50": 138.771,
+      "t_total_ms_p95": 174.313
+    }
+  ],
+  "capacity": [],
+  "capacity_by_mode": {}
+}

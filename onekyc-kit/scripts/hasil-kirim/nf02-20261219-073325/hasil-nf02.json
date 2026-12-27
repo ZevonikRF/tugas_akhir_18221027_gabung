@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "started_at": "2026-12-19 07:33:25.472",
+    "node": "v22.20.0",
+    "platform": "win32 x64",
+    "argv": "",
+    "kind": "NF02",
+    "rpc": "http://127.0.0.1:8546",
+    "root": "E:\\Stuff\\Tugas\\Tugas Akhir\\onekyc-kit-asis-tobe-rev",
+    "modes": [
+      "central",
+      "per_recipient"
+    ],
+    "access_log": "ON",
+    "finished_at": "2026-12-19 07:34:06.170"
+  },
+  "results": [
+    {
+      "id": "a",
+      "attack": "Kebocoran basis data Customer Portal",
+      "combined_with_forged_jwt": null,
+      "outcome": "BOCOR",
+      "stopped_at": null,
+      "evidence": {
+        "cp_columns_filled": "decrypt_key, encrypted_bundle",
+        "kyc_status": null,
+        "how": "encrypted_bundle didekripsi dengan decrypt_key dari basis data yang sama"
+      },
+      "mode": "central",
+      "label": "as-is",
+      "client": 1015
+    },
+    {
+      "id": "b",
+      "attack": "Bank bukan peserta on-chain (Bank B tidak membayar)",
+      "outcome": "dicegah",
+      "stopped_at": "re-use gagal di tahap key (HTTP 502)",
+      "evidence": {
+        "b1_reuse": {
+          "status": 502,
+          "stage": "key",
+          "error": "Failed to obtain decryption key from Customer Portal."
+        },
+        "b2_gateway_direct": {
+          "status": 200,
+          "bytes": 307393,
+          "served": "ciphertext bundle",
+          "error": null
+        }
+      },
+      "ciphertext_exposed": true,
+      "mode": "central",
+      "label": "as-is",
+      "client": 1016
+    },
+    {
+      "id": "c",
+      "attack": "JWT antarbank dipalsukan (secret diketahui penyerang)",
+      "outcome": "dicegah",
+      "stopped_at": "kunci tidak dilepas Customer Portal (HTTP 401/401 tanpa API key sah)",
+      "evidence": {
+        "c1_claim_bank_b": {
+          "status": 200,
+          "bytes": 307393,
+          "served": "ciphertext bundle"
+        },
+        "c2_claim_random_address": {
+          "status": 200,
+          "served": "dilayani",
+          "error": null
+        },
+        "c0_wrong_secret": {
+          "status": 401
+        },
+        "key_request_without_api_key": 401,
+        "key_request_with_random_api_key": 401,
+        "rsa_unwrap_with_attacker_key": null
+      },
+      "ciphertext_exposed": true,
+      "mode": "central",
+      "label": "as-is",
+      "client": 1015
+    },
+    {
+      "id": "d",
+      "attack": "Ciphertext bundle dimodifikasi di basis data Home Bank",
+      "outcome": "dicegah",
+      "stopped_at": "terdeteksi di tahap hash_mismatch (HTTP 200)",
+      "evidence": {
+        "flipped_hex_position": 153713,
+        "length": 307393,
+        "tampered_reuse": {
+          "status": 200,
+          "stage": "hash_mismatch",
+          "match": false,
+          "detail": null
+        },
+        "after_restore_reuse_ok": true
+      },
+      "mode": "central",
+      "label": "as-is",
+      "client": 1015
+    },
+    {
+      "id": "a",
+      "attack": "Kebocoran basis data Customer Portal",
+      "combined_with_forged_jwt": null,
+      "outcome": "dicegah",
+      "stopped_at": "Customer Portal tidak menyimpan kunci maupun bundle",
+      "evidence": {
+        "cp_columns_filled": "(tidak ada)",
+        "kyc_status": "success",
+        "how": null
+      },
+      "mode": "per_recipient",
+      "label": "to-be",
+      "client": 1017
+    },
+    {
+      "id": "b",
+      "attack": "Bank bukan peserta on-chain (Bank B tidak membayar)",
+      "outcome": "dicegah",
+      "stopped_at": "re-use gagal di tahap fetch (HTTP 403)",
+      "evidence": {
+        "b1_reuse": {
+          "status": 403,
+          "stage": "fetch",
+          "error": "Failed to fetch KYC bundle from Home Bank Gateway."
+        },
+        "b2_gateway_direct": {
+          "status": 403,
+          "bytes": 98,
+          "served": "ditolak",
+          "error": "Access Denied: requesting bank is not a paying participant for this client (on-chain)."
+        }
+      },
+      "ciphertext_exposed": false,
+      "mode": "per_recipient",
+      "label": "to-be",
+      "client": 1018
+    },
+    {
+      "id": "c",
+      "attack": "JWT antarbank dipalsukan (secret diketahui penyerang)",
+      "outcome": "dicegah",
+      "stopped_at": "DEK terbungkus kunci publik Bank B; tidak dapat dibuka tanpa kunci privat Bank B",
+      "evidence": {
+        "c1_claim_bank_b": {
+          "status": 200,
+          "bytes": 308052,
+          "served": "amplop (wrappedDek + ciphertext)"
+        },
+        "c2_claim_random_address": {
+          "status": 403,
+          "served": "ditolak",
+          "error": "Access Denied: requesting bank is not a paying participant for this client (on-chain)."
+        },
+        "c0_wrong_secret": {
+          "status": 401
+        },
+        "key_request_without_api_key": 401,
+        "key_request_with_random_api_key": 401,
+        "rsa_unwrap_with_attacker_key": "gagal: error:02000079:rsa routines::oaep decoding error"
+      },
+      "ciphertext_exposed": true,
+      "mode": "per_recipient",
+      "label": "to-be",
+      "client": 1017
+    },
+    {
+      "id": "d",
+      "attack": "Ciphertext bundle dimodifikasi di basis data Home Bank",
+      "outcome": "dicegah",
+      "stopped_at": "terdeteksi di tahap decrypt (HTTP 500)",
+      "evidence": {
+        "flipped_hex_position": 153677,
+        "length": 307354,
+        "tampered_reuse": {
+          "status": 500,
+          "stage": "decrypt",
+          "match": null,
+          "detail": "Unsupported state or unable to authenticate data"
+        },
+        "after_restore_reuse_ok": true
+      },
+      "mode": "per_recipient",
+      "label": "to-be",
+      "client": 1017
+    }
+  ],
+  "access_log": {
+    "central": {},
+    "per_recipient": {
+      "granted": 4,
+      "denied": 3
+    }
+  }
+}

@@ -1,0 +1,3 @@
+mode,label,rate,n,t_key_ms_p50,t_key_ms_p95,t_fetch_ms_p50,t_fetch_ms_p95,t_unwrap_ms_p50,t_unwrap_ms_p95,t_decrypt_ms_p50,t_decrypt_ms_p95,t_hash_ms_p50,t_hash_ms_p95,t_total_ms_p50,t_total_ms_p95
+central,as-is,5,101,21.724,29.275,32.602,44.719,,,0.655,0.79,25.369,33.986,131.052,195.752
+per_recipient,to-be,5,101,,,71.742,78.769,1.556,1.739,0.677,0.816,24.603,36.876,138.771,174.313

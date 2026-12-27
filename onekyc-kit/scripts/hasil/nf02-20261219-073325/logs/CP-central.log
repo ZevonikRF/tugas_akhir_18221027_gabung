@@ -1,0 +1,33 @@
+
+===== 2026-12-19 07:33:25.476 start Customer Portal KEY_MODE=central =====
+[CP Internal] Connected to KYC Registry contract at 0x5FbDB2315678afecb367f032d93F642f64180aa3 via http://127.0.0.1:8546
+Express server running on port 3002
+Connected to MySQL
+[INTERNAL AUTH] Authenticated bank: BANK_A with address 0x3c25db928B913d8d32569a76dc3A980E8C4b8670
+[CP - /internal/sync-kyc-bundle] Request received for user 1015 from bank BANK_A.
+[CP - /internal/sync-kyc-bundle] Generated new key and bundle for user 1015.
+[CP - /internal/sync-kyc-bundle] Successfully updated profile for user 1015.
+[INTERNAL AUTH] Authenticated bank: BANK_A with address 0x3c25db928B913d8d32569a76dc3A980E8C4b8670
+[CP - /internal/sync-kyc-bundle] Request received for user 1016 from bank BANK_A.
+[CP - /internal/sync-kyc-bundle] Generated new key and bundle for user 1016.
+[CP - /internal/sync-kyc-bundle] Successfully updated profile for user 1016.
+[INTERNAL AUTH] Authenticated bank: BANK_B with address 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[REQUEST-KEY] Verifying if bank 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378 is a participant for user 1015 on-chain.
+[REQUEST-KEY] Authorization GRANTED: Bank <span class="math-inline">{requestingBankId} (</span>{requestingBankAddress}) is in banks_ids for user 1015.
+[REQUEST-KEY] Successfully retrieved decrypt_key for user 1015 to be provided to bank BANK_B.
+[CP - /internal/request-key] For userId: 1015, returning decryptKey: a0ec60c254daefa633f4e13da4f0e2ee0d6d98a405e0e5a93203bf8075f5bd58
+[INTERNAL AUTH] Authenticated bank: BANK_B with address 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[REQUEST-KEY] Verifying if bank 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378 is a participant for user 1016 on-chain.
+[REQUEST-KEY] Authorization DENIED: Bank <span class="math-inline">{requestingBankId} (</span>{requestingBankAddress}) is NOT in banks_ids for user 1016.
+[INTERNAL AUTH] Authentication failed: Invalid or missing X-API-Key header.
+[INTERNAL AUTH] Authentication failed: Invalid or missing X-API-Key header.
+[INTERNAL AUTH] Authenticated bank: BANK_B with address 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[REQUEST-KEY] Verifying if bank 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378 is a participant for user 1015 on-chain.
+[REQUEST-KEY] Authorization GRANTED: Bank <span class="math-inline">{requestingBankId} (</span>{requestingBankAddress}) is in banks_ids for user 1015.
+[REQUEST-KEY] Successfully retrieved decrypt_key for user 1015 to be provided to bank BANK_B.
+[CP - /internal/request-key] For userId: 1015, returning decryptKey: a0ec60c254daefa633f4e13da4f0e2ee0d6d98a405e0e5a93203bf8075f5bd58
+[INTERNAL AUTH] Authenticated bank: BANK_B with address 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[REQUEST-KEY] Verifying if bank 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378 is a participant for user 1015 on-chain.
+[REQUEST-KEY] Authorization GRANTED: Bank <span class="math-inline">{requestingBankId} (</span>{requestingBankAddress}) is in banks_ids for user 1015.
+[REQUEST-KEY] Successfully retrieved decrypt_key for user 1015 to be provided to bank BANK_B.
+[CP - /internal/request-key] For userId: 1015, returning decryptKey: a0ec60c254daefa633f4e13da4f0e2ee0d6d98a405e0e5a93203bf8075f5bd58

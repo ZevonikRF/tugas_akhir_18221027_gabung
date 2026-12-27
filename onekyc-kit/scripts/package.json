@@ -1,0 +1,26 @@
+{
+  "name": "onekyc-tobe-scripts",
+  "private": true,
+  "description": "Skrip setup pengujian as-is vs to-be One KYC",
+  "scripts": {
+    "deploy": "node deploy-contracts.js",
+    "keys": "node gen-bank-keys.js",
+    "register": "node register-bank-keys.js",
+    "export": "node export-results.js",
+    "nf01": "node run-availability.js",
+    "nf02": "node run-security.js",
+    "nf03": "node run-load.js",
+    "nf04": "node run-soak.js --faults none",
+    "nf04-faults": "node run-soak.js --faults cp,gateway",
+    "analyze": "node analyze-results.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "ethers": "^6.14.0",
+    "mysql2": "^3.14.1",
+    "solc": "0.8.24"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,24 @@
+
+===== 2026-12-19 10:26:07.705 start Gateway Bank A KEY_MODE=central =====
+[BANK A Gateway Config] Loading .env from: E:\Stuff\Tugas\Tugas Akhir\onekyc-kit-asis-tobe-rev\TA-Bank-A-Portal-BE-main\.env
+[BANK A Gateway Config] MY_BANK_ETHEREUM_ADDRESS from env: 0x3c25db928B913d8d32569a76dc3A980E8C4b8670
+[ONEKYC-TOBE] Gateway KEY_MODE = central
+Bank A Gateway listening on http://localhost:4100
+✅ Connected to MySQL banka_portal
+✅ [Bank A - Gateway] Successfully connected to MySQL database pool.
+[AUTH MW Bank A] Received Authorization Header: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjUwNzgyLCJleHAiOjE3OTc2NTEwODJ9.IE7CoiYQtfF4Aga9k-KKDUG3rzy8uURGhv0JCZ5_1i4
+[AUTH MW Bank A] Received token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZGRyZXNzIjoiMHgyNTFBZTkwMDBFOEI4ZTcwRTBFNjI5NjVlNTUyZTVENzUxOWVhMzc4IiwiaWF0IjoxNzk3NjUwNzgyLCJleHAiOjE3OTc2NTEwODJ9.IE7CoiYQtfF4Aga9k-KKDUG3rzy8uURGhv0JCZ5_1i4
+[AUTH MW Bank A] Verifying with JWT_SECRET (first 10 chars): /YuOmY+7Ne...
+[AUTH MW Bank A] Badge verified successfully. Payload: {
+  address: '0x251Ae9000E8B8e70E0E62965e552e5D7519ea378',
+  iat: 1797650782,
+  exp: 1797651082
+}
+[Bank A - Gateway /kyc-files] Request for clientId: 1023 from bank: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] On-chain check for clientId: 1023, as gateway: 0x3c25db928b913d8d32569a76dc3a980e8c4b8670. Original requester: 0x251ae9000e8b8e70e0e62965e552e5d7519ea378
+[Bank A - Gateway /kyc-files] Access Check: This gateway (0x3c25db928b913d8d32569a76dc3a980e8c4b8670) IS Home Bank for clientId 1023.
+[Bank A - Gateway /kyc-files] Is Home Bank. Fetching bundle for clientId: 1023 from own DB.
+[Bank A - Gateway /kyc-files] Serving bundle for clientId: 1023 from own DB.
+  Bundle Length: 307393
+  Bundle Prefix (100): 220d37249dc833b11bd7c6b056fcc57b:c0cb49b49355e3c92391a2b02e79a0d0db1cdc3f763c79b40f19739a850b13c49e8...
+[Bank A - Gateway /kyc-files] Successfully served bundle from own DB for clientId: 1023. Token issued to 0x251ae9000e8b8e70e0e62965e552e5d7519ea378.

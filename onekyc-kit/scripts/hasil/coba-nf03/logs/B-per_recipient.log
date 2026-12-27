@@ -1,0 +1,1299 @@
+
+===== 2026-12-19 01:45:11.395 start Bank B KEY_MODE=per_recipient =====
+[ONEKYC-TOBE] KEY_MODE = per_recipient
+[ETH Setup BANK B] Connected to contract 0x5FbDB2315678afecb367f032d93F642f64180aa3 with signer 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+🚀 BANK B backend running on http://localhost:5000
+✅ Connected to MySQL bankb_portal
+[PAY on BANK_B] Request for endpoint /kyc-requests/1977/pay
+[PAY on BANK_B] Parsed Request ID: 1977 (Type: number)
+[PAY on BANK_B] Received req.body: {}
+[PAY on BANK_B] Initial paymentAmountInWei from req.body.amount: undefined
+[PAY on BANK_B] Executing SQL: SELECT request_id, client_id, status_request, home_bank_code FROM user_kyc_request WHERE request_id = ? with parameter: [1977] (Type: number)
+[PAY on BANK_B] SQL Query successful for request_id 1977. Row found: RowDataPacket {
+  request_id: 1977,
+  client_id: 1002,
+  status_request: 'reuse_kyc',
+  home_bank_code: 'BANK_A'
+}
+[PAY on BANK_B] Request found for ID: 1977. Client ID: 1002, Status Request: reuse_kyc, Home Bank Code (from DB): BANK_A
+[PAY on BANK_B] Handling 'reuse_kyc' for client 1002, request 1977. Home bank (on-chain target) for this KYC data is: BANK_A.
+[PAY on BANK_B] Client 1002 - On-chain totalBill: 1000000000000000000, k_existing participants: 0
+[PAY on BANK_B] Calculated payment for 'reuse_kyc' (client 1002, request 1977): 1000000000000000000 wei. (totalBill: 1000000000000000000, k_existing: 0, newTotalParticipants: 1)
+[PAY on BANK_B] Proceeding with on-chain payment for request 1977, client 1002. Amount: 1000000000000000000 wei. Using signer: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[PAY on BANK_B] Payment transaction sent for request 1977. Tx hash: 0x90aad9f947045f8706847fb414530f05e5e48497ab3da087ac868a78263dadbb. Waiting for receipt...
+[PAY on BANK_B] Payment transaction MINED for request 1977. Execution Time: 4.173 seconds.
+[PAY on BANK_B] Payment transaction mined for request 1977. Block: 10, Status: Success
+[DB Logger] Attempting to log tx 0x90aad9f947045f8706847fb414530f05e5e48497ab3da087ac868a78263dadbb for request 1977.
+[DB Logger] Successfully logged tx 0x90aad9f947045f8706847fb414530f05e5e48497ab3da087ac868a78263dadbb. DB write took: 2ms.
+[PAY on BANK_B] DB status updated to 'paid' for request 1977. Affected rows: 1
+[PAY on BANK_B] Payment process completed successfully for request 1977.
+[FETCH-REUSE DEBUG] Request ID: 1978 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1978.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] Request ID: 1979 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1978.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1978 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1978 took 196.78 ms. Match: true
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1979.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1979.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1979 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1979 took 140.74 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1980 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1980.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1980.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1980 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1980 took 130.19 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1981 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1981.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1981.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1981 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1981 took 132.59 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1982 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1982.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1982.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1982 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1982 took 149.67 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1983 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1983.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1983.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1983 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1983 took 135.79 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1984 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1984.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1984.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1984 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1984 took 136.73 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1985 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1985.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1985.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1985 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1985 took 136.14 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1986 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1986.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1986.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1986 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1986 took 136.67 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1987 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1987.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1987.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1987 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1987 took 151.61 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1988 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1988.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1988.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1988 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1988 took 141.34 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1989 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1989.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1989.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1989 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1989 took 125.84 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1990 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1990.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1990.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1990 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1990 took 124.70 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1991 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1991.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1991.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1991 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1991 took 126.10 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1992 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1992.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1992.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1992 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1992 took 156.26 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1993 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1993.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1993.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1993 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1993 took 124.46 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1994 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1994.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1994.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1994 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1994 took 140.76 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1995 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1995.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1995.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1995 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1995 took 125.87 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1996 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1996.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1996.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1996 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1996 took 130.13 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1997 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1997.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1997.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1997 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1997 took 148.29 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1998 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1998.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1998.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1998 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1998 took 133.92 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 1999 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 1999.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 1999.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 1999 set to verified.
+[PERF] /fetch-and-verify-reuse for request 1999 took 133.56 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2000 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2000.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2000.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2000 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2000 took 133.61 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2001 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2001.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2001.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2001 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2001 took 138.62 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2002 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2002.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2002.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2002 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2002 took 136.28 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2003 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2003.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2003.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2003 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2003 took 138.03 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2025 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2025.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2025.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2025 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2025 took 134.64 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2026 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2026.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2026.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2026 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2026 took 126.68 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2027 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2027.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2027.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2027 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2027 took 130.38 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2028 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2028.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2028.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2028 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2028 took 132.76 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2029 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2029.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2029.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2029 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2029 took 137.84 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2030 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2030.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2030.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2030 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2030 took 139.11 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2031 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2031.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2031.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2031 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2031 took 125.21 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2032 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2032.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2032.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2032 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2032 took 130.17 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2033 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2033.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2033.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2033 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2033 took 131.25 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2034 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2034.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2034.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2034 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2034 took 148.30 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2035 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2035.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2035.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2035 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2035 took 151.11 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2036 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2036.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2036.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2036 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2036 took 138.13 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2037 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2037.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2037.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2037 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2037 took 137.87 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2038 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2038.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2038.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2038 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2038 took 138.64 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2039 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2039.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2039.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2039 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2039 took 123.52 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2040 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2040.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2040.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2040 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2040 took 124.95 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2041 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2041.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2041.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2041 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2041 took 123.93 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2042 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2042.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2042.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2042 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2042 took 126.31 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2043 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2043.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2043.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2043 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2043 took 126.53 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2044 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2044.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2044.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2044 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2044 took 144.32 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2045 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2045.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2045.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2045 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2045 took 127.04 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2046 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2046.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2046.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2046 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2046 took 128.98 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2047 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2047.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2047.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2047 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2047 took 148.94 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2048 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2048.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2048.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2048 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2048 took 146.72 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2049 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2049.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2049.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2049 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2049 took 131.39 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2050 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2050.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2050.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2050 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2050 took 134.54 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2051 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2051.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2051.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2051 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2051 took 136.46 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2052 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2052.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2052.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2052 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2052 took 155.35 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2053 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2053.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2053.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2053 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2053 took 127.00 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2054 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2054.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2054.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2054 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2054 took 143.26 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2055 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2055.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2055.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2055 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2055 took 129.49 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2056 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2056.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2056.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2056 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2056 took 146.43 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2057 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2057.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2057.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2057 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2057 took 131.48 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2058 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2058.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2058.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2058 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2058 took 148.41 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2059 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2059.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2059.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2059 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2059 took 135.50 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2060 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2060.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2060.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2060 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2060 took 154.32 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2061 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2061.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2061.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2061 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2061 took 139.67 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2062 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2062.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2062.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2062 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2062 took 140.89 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2063 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2063.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2063.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2063 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2063 took 144.26 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2064 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2064.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2064.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2064 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2064 took 128.88 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2065 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2065.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2065.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2065 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2065 took 147.52 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2066 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2066.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2066.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2066 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2066 took 154.31 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2067 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2067.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2067.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2067 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2067 took 150.80 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2068 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2068.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2068.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2068 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2068 took 156.82 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2069 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2069.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2069.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2069 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2069 took 137.31 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2070 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2070.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2070.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2070 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2070 took 172.88 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2071 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2071.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2071.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2071 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2071 took 126.88 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2072 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2072.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2072.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2072 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2072 took 132.47 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2073 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2073.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2073.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2073 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2073 took 151.04 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2074 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2074.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2074.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2074 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2074 took 149.00 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2075 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2075.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2075.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2075 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2075 took 188.05 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2076 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2076.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2076.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2076 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2076 took 152.50 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2077 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2077.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2077.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2077 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2077 took 168.19 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2078 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2078.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2078.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2078 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2078 took 181.03 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2079 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2079.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2079.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2079 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2079 took 185.48 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2080 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2080.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] Request ID: 2081 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2080.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2080 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2080 took 225.93 ms. Match: true
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2081.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2081.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2081 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2081 took 160.35 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2082 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2082.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2082.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2082 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2082 took 159.94 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2083 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2083.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2083.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2083 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2083 took 137.84 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2084 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2084.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2084.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2084 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2084 took 146.52 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2085 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2085.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2085.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2085 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2085 took 143.23 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2086 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2086.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2086.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2086 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2086 took 174.29 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2087 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2087.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2087.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2087 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2087 took 154.93 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2088 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2088.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2088.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2088 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2088 took 133.10 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2089 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2089.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2089.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2089 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2089 took 135.78 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2090 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2090.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2090.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2090 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2090 took 138.65 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2091 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2091.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2091.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2091 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2091 took 159.35 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2092 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2092.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2092.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2092 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2092 took 148.05 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2093 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2093.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2093.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2093 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2093 took 148.28 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2094 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2094.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2094.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2094 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2094 took 147.90 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2095 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2095.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2095.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2095 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2095 took 134.07 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2096 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2096.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2096.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2096 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2096 took 148.84 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2097 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2097.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2097.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2097 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2097 took 153.08 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2098 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2098.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2098.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2098 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2098 took 149.91 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2099 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2099.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2099.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2099 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2099 took 151.11 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2100 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2100.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2100.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2100 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2100 took 157.93 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2101 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2101.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2101.
+[FETCH-REUSE DEBUG] Request ID: 2102 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2101 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2101 took 201.19 ms. Match: true
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2102.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2102.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2102 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2102 took 157.56 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2103 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2103.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2103.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2103 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2103 took 142.30 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2104 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2104.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2104.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2104 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2104 took 147.21 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2105 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2105.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2105.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2105 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2105 took 146.49 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2106 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2106.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2106.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2106 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2106 took 135.83 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2107 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2107.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2107.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2107 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2107 took 145.45 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2108 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2108.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2108.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2108 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2108 took 130.58 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2109 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2109.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2109.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2109 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2109 took 130.66 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2110 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2110.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2110.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2110 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2110 took 130.72 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2111 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2111.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2111.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2111 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2111 took 131.44 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2112 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2112.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2112.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2112 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2112 took 135.30 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2113 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2113.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2113.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2113 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2113 took 137.54 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2114 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2114.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2114.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2114 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2114 took 138.76 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2115 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2115.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2115.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2115 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2115 took 125.36 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2116 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2116.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2116.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2116 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2116 took 127.18 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2117 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2117.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2117.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2117 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2117 took 147.11 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2118 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2118.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2118.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2118 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2118 took 130.84 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2119 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2119.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2119.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2119 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2119 took 129.79 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2120 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2120.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2120.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2120 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2120 took 129.69 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2121 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2121.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2121.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2121 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2121 took 130.15 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2122 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2122.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2122.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2122 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2122 took 130.95 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2123 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2123.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2123.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2123 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2123 took 132.11 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2124 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2124.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2124.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2124 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2124 took 136.81 ms. Match: true
+[FETCH-REUSE DEBUG] Request ID: 2125 - Starting process.
+[FETCH-REUSE DEBUG] This Bank Identifier: BANK_B, Signer Address: 0x251Ae9000E8B8e70E0E62965e552e5D7519ea378
+[FETCH-REUSE DEBUG] Fetched from DB: clientId=1002, actualHomeBankCode=BANK_A
+[FETCH-REUSE DEBUG] 7.1. Stored decrypted data and profile_id for request 2125.
+[FETCH-REUSE DEBUG] 8.1. Local Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.2. On-Chain Hashes: KTP=0xa71fc36da10d6f737670a175f73c338ee3da1dd0b51964a1331a93a2d8e6685f, KYC=0xe0193a98d823f4f5eae9e55247a13699ff2e8fc96a0438120357bb1acc73c80d
+[FETCH-REUSE DEBUG] 8.3. Hash comparison result: MATCH
+[FETCH-REUSE DEBUG] 8.4. Data integrity confirmed for request 2125.
+[FETCH-REUSE DEBUG] 9.1. Final status for request 2125 set to verified.
+[PERF] /fetch-and-verify-reuse for request 2125 took 140.66 ms. Match: true

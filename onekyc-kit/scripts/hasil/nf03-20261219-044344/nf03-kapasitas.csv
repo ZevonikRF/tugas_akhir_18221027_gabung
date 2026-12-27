@@ -1,0 +1,9 @@
+mode,label,rate,success_rate,achieved_rps,achieved_ratio,dropped_ratio,p95_ms,pass
+central,as-is,5,1,5,1,0,135,true
+central,as-is,10,1,10.016667,1.001667,0,138,true
+central,as-is,20,1,19.9,0.995,0.005,1561,true
+central,as-is,30,1,24.466667,0.815556,0.184897,17190.25,false
+per_recipient,to-be,5,1,5.016667,1.003333,0,155,true
+per_recipient,to-be,10,1,10.016667,1.001667,0,199,true
+per_recipient,to-be,20,1,20.016667,1.000833,0,1313,true
+per_recipient,to-be,30,1,24.1,0.803333,0.197113,18555.75,false

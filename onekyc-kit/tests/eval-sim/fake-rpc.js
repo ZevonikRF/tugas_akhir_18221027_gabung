@@ -1,0 +1,1 @@
+require("http").createServer((q, s) => { let b = ""; q.on("data", (c) => (b += c)); q.on("end", () => { const j = JSON.parse(b || "{}"); s.setHeader("Content-Type", "application/json"); s.end(JSON.stringify({ jsonrpc: "2.0", id: j.id, result: "0x10" })); }); }).listen(8546, () => console.log("fake rpc :8546"));

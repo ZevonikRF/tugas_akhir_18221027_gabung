@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "started_at": "2026-12-19 01:53:08.460",
+    "node": "v22.20.0",
+    "platform": "win32 x64",
+    "argv": "--faults cp --fault-at 30s --duration 90s --rate 5 --out hasil\\coba-nf04",
+    "kind": "NF04",
+    "k6": "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+    "rpc": "http://127.0.0.1:8546",
+    "root": "E:\\Stuff\\Tugas\\Tugas Akhir\\onekyc-kit-asis-tobe-rev",
+    "modes": [
+      "central",
+      "per_recipient"
+    ],
+    "rate": 5,
+    "duration_s": 90,
+    "faults": [
+      "CP"
+    ],
+    "fault_at_s": [
+      30
+    ],
+    "restart_delay_s": 5,
+    "min_success": 0.99,
+    "max_mttr_s": 60,
+    "access_log": "ON",
+    "finished_at": "2026-12-19 01:56:40.495"
+  },
+  "runs": [
+    {
+      "mode": "central",
+      "label": "as-is",
+      "client": 1003,
+      "rate": 5,
+      "duration_s": 90,
+      "k6": {
+        "offered_rps": 5,
+        "duration_s": 90,
+        "iterations": 450,
+        "dropped": 0,
+        "passes": 422,
+        "fails": 28,
+        "success_rate": 0.9377777777777778,
+        "achieved_rps": 4.688888888888889,
+        "completed_rps": 5,
+        "dropped_ratio": 0,
+        "k6_p95_ms": 145.95,
+        "k6_p99_ms": 183.9500000000001,
+        "k6_med_ms": 120,
+        "max_vus": 20,
+        "test_run_ms": 90000.5379
+      },
+      "server_rows": 450,
+      "ok": 422,
+      "failed": 28,
+      "success_rate": 0.9377777777777778,
+      "errors": {
+        "key": 28
+      },
+      "faults": [
+        {
+          "service": "CP",
+          "title": "Customer Portal",
+          "down_t": 1797620032551,
+          "up_t": 1797620038199,
+          "down_at": "2026-12-19 01:53:52.551",
+          "up_at": "2026-12-19 01:53:58.199",
+          "restart_ms": 635,
+          "impacted": true,
+          "n": 301,
+          "failed": 28,
+          "errors": {
+            "key": 28
+          },
+          "first_fail_t": 1797620032636,
+          "last_fail_t": 1797620038034,
+          "recovered_t": 1797620038374,
+          "recovered": true,
+          "ttr_ms": 5738,
+          "after_up_ms": 175
+        }
+      ],
+      "mttr_ms": 5738,
+      "unrecovered": 0,
+      "pass_success": false,
+      "pass_mttr": true
+    },
+    {
+      "mode": "per_recipient",
+      "label": "to-be",
+      "client": 1004,
+      "rate": 5,
+      "duration_s": 90,
+      "k6": {
+        "offered_rps": 5,
+        "duration_s": 90,
+        "iterations": 451,
+        "dropped": 0,
+        "passes": 451,
+        "fails": 0,
+        "success_rate": 1,
+        "achieved_rps": 5.011111111111111,
+        "completed_rps": 5.011111111111111,
+        "dropped_ratio": 0,
+        "k6_p95_ms": 174,
+        "k6_p99_ms": 211,
+        "k6_med_ms": 141,
+        "max_vus": 20,
+        "test_run_ms": 90139.3126
+      },
+      "server_rows": 451,
+      "ok": 451,
+      "failed": 0,
+      "success_rate": 1,
+      "errors": {},
+      "faults": [
+        {
+          "service": "CP",
+          "title": "Customer Portal",
+          "down_t": 1797620138376,
+          "up_t": 1797620144025,
+          "down_at": "2026-12-19 01:55:38.376",
+          "up_at": "2026-12-19 01:55:44.025",
+          "restart_ms": 631,
+          "impacted": false,
+          "failed": 0,
+          "n": 301,
+          "first_fail_t": null,
+          "last_fail_t": null,
+          "recovered_t": null,
+          "ttr_ms": 0,
+          "after_up_ms": null,
+          "recovered": true
+        }
+      ],
+      "mttr_ms": null,
+      "unrecovered": 0,
+      "pass_success": true,
+      "pass_mttr": true
+    }
+  ]
+}
